@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth/current-user";
 import { inboxCards, skippedCards } from "@/lib/cards/visibility";
+import { deckUrlSlug } from "@/lib/decks/personal";
 import { INBOX_PAGE_SIZE, type InboxView } from "@/lib/inbox/views";
 import type { LanguageCode } from "@/lib/languages";
 import { prisma } from "@/lib/prisma";
@@ -27,12 +28,13 @@ export const getInbox = async (code: LanguageCode, { view, deck, page }: Filters
   const user = await requireUser();
   const inView = VIEW_FILTERS[view](user.id, code);
 
-  const [decks, newCount, skippedCount] = await Promise.all([
+  const [deckRows, newCount, skippedCount] = await Promise.all([
     prisma.deck.findMany({
       where: { languageCode: code, cards: { some: inView } },
       select: {
         id: true,
         slug: true,
+        ownerId: true,
         name: true,
         _count: { select: { cards: { where: inView } } },
       },
@@ -42,9 +44,16 @@ export const getInbox = async (code: LanguageCode, { view, deck, page }: Filters
     prisma.card.count({ where: skippedCards(user.id, code) }),
   ]);
 
+  // URL slugs: the personal deck is `my-cards`, whoever owns it (see lib/decks/personal)
+  const decks = deckRows.map(({ id, slug, ownerId, name, _count }) => ({
+    id,
+    slug: deckUrlSlug({ slug, ownerId }),
+    name,
+    count: _count.cards,
+  }));
   const activeDeck = decks.find(({ slug }) => slug === deck);
   const counts = { new: newCount, skipped: skippedCount };
-  const total = activeDeck ? activeDeck._count.cards : counts[view];
+  const total = activeDeck ? activeDeck.count : counts[view];
   const pageCount = Math.max(1, Math.ceil(total / INBOX_PAGE_SIZE));
   // Sorting the last cards of the last page must not leave the user on an empty page
   const currentPage = Math.min(page, pageCount);
@@ -67,7 +76,7 @@ export const getInbox = async (code: LanguageCode, { view, deck, page }: Filters
 
   return {
     cards,
-    decks: decks.map(({ slug, name, _count }) => ({ slug, name, count: _count.cards })),
+    decks: decks.map(({ slug, name, count }) => ({ slug, name, count })),
     activeDeck: activeDeck?.slug,
     counts,
     pagination: { page: currentPage, pageCount },

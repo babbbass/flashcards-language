@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth/current-user";
 import { inboxCards, learningCards, skippedCards, visibleDecks } from "@/lib/cards/visibility";
+import { deckUrlSlug } from "@/lib/decks/personal";
 import type { LanguageCode } from "@/lib/languages";
 import { prisma } from "@/lib/prisma";
 
@@ -36,7 +37,7 @@ export const getDecks = async (code: LanguageCode) => {
   ]);
 
   return decks
-    .map(({ ownerId, ...deck }) => {
+    .map(({ ownerId, slug, ...deck }) => {
       const progress: Record<DeckStatus, number> = {
         learning: learning.get(deck.id) ?? 0,
         new: newCards.get(deck.id) ?? 0,
@@ -44,6 +45,7 @@ export const getDecks = async (code: LanguageCode) => {
       };
       return {
         ...deck,
+        slug: deckUrlSlug({ slug, ownerId }),
         isPersonal: ownerId !== null,
         progress,
         total: progress.learning + progress.new + progress.skipped,
