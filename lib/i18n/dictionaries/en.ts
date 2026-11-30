@@ -51,11 +51,21 @@ export const en = {
         text: "No review due and no new card. Come back tomorrow!",
       },
     },
-    decks: {
-      title: "Decks",
-      empty: "No deck in this language yet.",
-      cards: (count: number) => `${count} ${plural(count, { one: "card", other: "cards" })}`,
+    seeAll: "See all decks",
+  },
+  decks: {
+    title: "Decks",
+    empty: "No deck in this language yet.",
+    personal: "My cards",
+    cards: (count: number) => `${count} ${plural(count, { one: "card", other: "cards" })}`,
+    progress: {
+      label: "Your progress",
+      learning: "Learning",
+      new: "New",
+      skipped: "Skipped",
     },
+    sortNew: (count: number) =>
+      `Sort ${count} new ${plural(count, { one: "card", other: "cards" })}`,
   },
   inbox: {
     title: "Inbox",

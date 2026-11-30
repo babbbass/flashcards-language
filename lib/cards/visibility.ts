@@ -11,6 +11,13 @@ export const visibleCards = (userId: string, code: LanguageCode) =>
     OR: [{ ownerId: null }, { ownerId: userId }],
   }) satisfies Prisma.CardWhereInput;
 
+/** Decks of a language the user may see: the shared catalog plus their personal deck. */
+export const visibleDecks = (userId: string, code: LanguageCode) =>
+  ({
+    languageCode: code,
+    OR: [{ ownerId: null }, { ownerId: userId }],
+  }) satisfies Prisma.DeckWhereInput;
+
 /** Visible cards still in the Inbox: the user has made no decision about them yet. */
 export const inboxCards = (userId: string, code: LanguageCode) =>
   ({
@@ -23,6 +30,13 @@ export const skippedCards = (userId: string, code: LanguageCode) =>
   ({
     ...visibleCards(userId, code),
     userCards: { some: { userId, status: "SKIPPED" } },
+  }) satisfies Prisma.CardWhereInput;
+
+/** Visible cards the user chose to learn (to discover or in review). */
+export const learningCards = (userId: string, code: LanguageCode) =>
+  ({
+    ...visibleCards(userId, code),
+    userCards: { some: { userId, status: "LEARNING" } },
   }) satisfies Prisma.CardWhereInput;
 
 /** Cards the user chose to learn whose discovery is still to do (shown in full once). */

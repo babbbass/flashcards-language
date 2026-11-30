@@ -49,11 +49,21 @@ export const es: Dictionary = {
         text: "No hay repasos pendientes ni tarjetas nuevas. ¡Vuelve mañana!",
       },
     },
-    decks: {
-      title: "Mazos",
-      empty: "Todavía no hay mazos en este idioma.",
-      cards: (count) => `${count} ${plural(count, { one: "tarjeta", other: "tarjetas" })}`,
+    seeAll: "Ver todos los mazos",
+  },
+  decks: {
+    title: "Mazos",
+    empty: "Todavía no hay mazos en este idioma.",
+    personal: "Mis tarjetas",
+    cards: (count) => `${count} ${plural(count, { one: "tarjeta", other: "tarjetas" })}`,
+    progress: {
+      label: "Tu progreso",
+      learning: "Aprendiendo",
+      new: "Nuevas",
+      skipped: "Descartadas",
     },
+    sortNew: (count) =>
+      `Ordenar ${count} ${plural(count, { one: "tarjeta nueva", other: "tarjetas nuevas" })}`,
   },
   inbox: {
     title: "Bandeja",
