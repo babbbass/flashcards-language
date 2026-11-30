@@ -11,6 +11,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Project rules
 
 - Component props: a component's own props type is named `Props` (`type Props = { … }`, then `({ … }: Props)`), never `<Component>Props` or an inline type annotation. This includes Next's generated types: `type Props = LayoutProps<"/[lang]">;` / `type Props = PageProps<"/[lang]">;`, then `({ … }: Props)`. One component with its own props per file. Only vendored shadcn primitives (`components/ui`) keep their upstream typing.
+- Naming: every variable and parameter has an explicit name, no one-letter or cryptic abbreviations (`const decksStrings = getDictionary(code).decks`, not `const t = …`; `(first, second) =>`, not `(a, b) =>`).
+- Small components: a component that renders several distinct parts is split into one component per part (e.g. `DeckCard` = `DeckCardHeader` + `DeckProgress` + `SortNewCardsLink`). When two parts loop over the same data, compute it once in a helper (`@/lib/...`) and pass the result to both (e.g. `deckProgressSegments` feeds the progress bar and its legend).
 - Imports: always absolute with the `@/` alias (maps to the project root, e.g. `@/components/ui/button`, `@/lib/utils`). Never relative.
 - Package manager: pnpm. TypeScript 7 (native compiler).
 - Lint & format: Biome (`biome.json`), no ESLint/Prettier. `pnpm lint` checks, `pnpm format` writes fixes (format, Tailwind class order, import order), `pnpm typecheck` runs tsc. Markdown is not formatted.

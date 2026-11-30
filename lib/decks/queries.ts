@@ -3,13 +3,9 @@ import type { Prisma } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth/current-user";
 import { inboxCards, learningCards, skippedCards, visibleDecks } from "@/lib/cards/visibility";
 import { deckUrlSlug } from "@/lib/decks/personal";
+import type { DeckProgressCounts } from "@/lib/decks/progress";
 import type { LanguageCode } from "@/lib/languages";
 import { prisma } from "@/lib/prisma";
-
-/** Where each card of a deck stands for the user, in display order. */
-export const DECK_STATUSES = ["learning", "new", "skipped"] as const;
-
-export type DeckStatus = (typeof DECK_STATUSES)[number];
 
 const DECK_FIELDS = {
   id: true,
@@ -32,7 +28,7 @@ const toDeckList = <Deck extends StoredDeck>(decks: Deck[]) =>
       slug: deckUrlSlug({ slug, ownerId }),
       isPersonal: ownerId !== null,
     }))
-    .toSorted((a, b) => Number(b.isPersonal) - Number(a.isPersonal));
+    .toSorted((first, second) => Number(second.isPersonal) - Number(first.isPersonal));
 
 /** Visible cards per deck matching a filter: one grouped query, deck id → count. */
 const countByDeck = async (where: Prisma.CardWhereInput) => {
@@ -76,7 +72,7 @@ export const getDecks = async (code: LanguageCode) => {
 
   return toDeckList(
     decks.map((deck) => {
-      const progress: Record<DeckStatus, number> = {
+      const progress: DeckProgressCounts = {
         learning: learning.get(deck.id) ?? 0,
         new: newCards.get(deck.id) ?? 0,
         skipped: skipped.get(deck.id) ?? 0,

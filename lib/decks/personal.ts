@@ -18,3 +18,12 @@ export const isReservedDeckSlug = (slug: string) =>
 /** Slug of a deck in URLs: the catalog slug, or `my-cards` for the personal deck. */
 export const deckUrlSlug = ({ slug, ownerId }: { slug: string; ownerId: string | null }) =>
   ownerId === null ? slug : PERSONAL_DECK_SLUG;
+
+/**
+ * Name shown for a deck: the personal deck is named by the dictionary (`decks.personal`),
+ * so it follows the interface language whatever name is stored in the database.
+ */
+export const deckDisplayName = (
+  deck: { name: string; isPersonal: boolean },
+  personalDeckName: string,
+) => (deck.isPersonal ? personalDeckName : deck.name);

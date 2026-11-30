@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { deckDisplayName } from "@/lib/decks/personal";
 import { getDeckTotals } from "@/lib/decks/queries";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { LanguageCode } from "@/lib/languages";
@@ -11,25 +12,25 @@ type Props = {
 /** Decks of the language with their size; the details live in the Decks tab. */
 export const DeckList = async ({ code }: Props) => {
   const decks = await getDeckTotals(code);
-  const t = getDictionary(code);
+  const dictionary = getDictionary(code);
 
   return (
     <section aria-labelledby="decks-title" className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="decks-title" className="text-xl">
-          {t.decks.title}
+          {dictionary.decks.title}
         </h2>
         {decks.length > 0 && (
           <Link
             href={tabHref(code, { segment: "decks" })}
             className="text-sm font-bold underline-offset-4 hover:underline"
           >
-            {t.home.seeAll}
+            {dictionary.home.seeAll}
           </Link>
         )}
       </div>
       {decks.length === 0 ? (
-        <p className="text-muted-foreground">{t.decks.empty}</p>
+        <p className="text-muted-foreground">{dictionary.decks.empty}</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {decks.map((deck) => (
@@ -38,12 +39,12 @@ export const DeckList = async ({ code }: Props) => {
               className="border-ink bg-card shadow-brutal-sm flex flex-col gap-1 rounded-xl border-2 p-4"
             >
               <span className="font-heading text-lg">
-                {deck.isPersonal ? t.decks.personal : deck.name}
+                {deckDisplayName(deck, dictionary.decks.personal)}
               </span>
               {deck.description && (
                 <span className="text-muted-foreground text-sm">{deck.description}</span>
               )}
-              <span className="text-xs font-bold">{t.decks.cards(deck.total)}</span>
+              <span className="text-xs font-bold">{dictionary.decks.cards(deck.total)}</span>
             </li>
           ))}
         </ul>
