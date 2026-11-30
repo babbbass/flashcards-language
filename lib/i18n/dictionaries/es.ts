@@ -103,6 +103,33 @@ export const es: Dictionary = {
       failed: "No se pudo guardar la tarjeta. Inténtalo de nuevo.",
     },
   },
+  profile: {
+    title: "Perfil",
+    settings: "Ajustes de repaso",
+    form: {
+      direction: {
+        legend: "Sentido de las tarjetas",
+        hint: "Cámbialo cuando quieras: tus tarjetas conservan su progreso.",
+      },
+      timeZone: {
+        label: "Zona horaria",
+        hint: "Decide cuándo empieza tu día, para la racha.",
+        useDevice: "Usar la zona horaria de este dispositivo",
+      },
+      submit: "Guardar",
+      pending: "Guardando…",
+      saved: "Ajustes guardados.",
+      invalid: "Estos ajustes no son válidos. Revísalos.",
+      failed: "No se pudieron guardar los ajustes. Inténtalo de nuevo.",
+    },
+    directions: {
+      FORWARD: (target: string, native: string) =>
+        `Ves la palabra en ${target} y respondes con su significado en ${native}.`,
+      REVERSE: (target: string, native: string) =>
+        `Ves el significado en ${native} y respondes con la palabra en ${target}.`,
+    },
+    account: { title: "Cuenta", signOut: "Cerrar sesión" },
+  },
   inbox: {
     title: "Bandeja",
     views: {
