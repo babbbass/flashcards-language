@@ -28,8 +28,9 @@ const errorKind = (issue: z.core.$ZodIssue): CardFieldError => {
   if (issue.code === "too_big") {
     return "tooLong";
   }
-  // Missing required text ("too_small" after trim, or absent altogether)
-  return issue.code === "too_small" || issue.input === undefined ? "required" : "invalid";
+  // Missing required text: blank ("too_small" after trim) or absent ("invalid_type").
+  // Anything else (e.g. an unknown part of speech, "invalid_value") is invalid.
+  return issue.code === "too_small" || issue.code === "invalid_type" ? "required" : "invalid";
 };
 
 /** First problem of each field, as a dictionary key (zod's own messages are English). */
