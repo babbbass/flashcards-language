@@ -106,6 +106,34 @@ export const en = {
       failed: "The card could not be saved. Please try again.",
     },
   },
+  profile: {
+    title: "Profile",
+    settings: "Review settings",
+    // Plain data (no functions): sent to the settings form in the browser
+    form: {
+      direction: {
+        legend: "Card direction",
+        hint: "Switch anytime: your cards keep their progress.",
+      },
+      timeZone: {
+        label: "Time zone",
+        hint: "Decides when your day starts, for the streak.",
+        useDevice: "Use this device's time zone",
+      },
+      submit: "Save",
+      pending: "Saving…",
+      saved: "Settings saved.",
+      invalid: "These settings are not valid. Please check them.",
+      failed: "The settings could not be saved. Please try again.",
+    },
+    directions: {
+      FORWARD: (target: string, native: string) =>
+        `See the ${target} word, answer with its meaning in ${native}.`,
+      REVERSE: (target: string, native: string) =>
+        `See the meaning in ${native}, answer with the ${target} word.`,
+    },
+    account: { title: "Account", signOut: "Sign out" },
+  },
   inbox: {
     title: "Inbox",
     views: {
