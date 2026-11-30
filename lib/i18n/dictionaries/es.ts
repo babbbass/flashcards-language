@@ -65,6 +65,44 @@ export const es: Dictionary = {
     sortNew: (count) =>
       `Ordenar ${count} ${plural(count, { one: "tarjeta nueva", other: "tarjetas nuevas" })}`,
   },
+  addCard: {
+    title: "Nueva tarjeta",
+    open: "Añadir una tarjeta",
+    intro: "Tus propias tarjetas van a “Mis tarjetas” y esperan en la Bandeja como las demás.",
+    form: {
+      fields: {
+        term: "Palabra o expresión",
+        translation: "Traducción",
+        example: "Frase de ejemplo",
+        exampleTranslation: "Traducción del ejemplo",
+        phonetic: "Pronunciación",
+        partOfSpeech: "Categoría gramatical",
+        note: "Nota",
+      },
+      optional: "opcional",
+      phoneticHint: "AFI, p. ej. /ˈkasa/",
+      partsOfSpeech: {
+        none: "Sin especificar",
+        NOUN: "Sustantivo",
+        VERB: "Verbo",
+        ADJECTIVE: "Adjetivo",
+        ADVERB: "Adverbio",
+        PHRASAL_VERB: "Verbo frasal",
+        EXPRESSION: "Expresión",
+        OTHER: "Otra",
+      },
+      errors: {
+        required: "Este campo es obligatorio.",
+        tooLong: "Este texto es demasiado largo.",
+        invalid: "Este valor no es válido.",
+      },
+      submit: "Añadir la tarjeta",
+      pending: "Añadiendo…",
+      added: "Añadida a tu Bandeja:",
+      inbox: "Ir a la Bandeja",
+      failed: "No se pudo guardar la tarjeta. Inténtalo de nuevo.",
+    },
+  },
   inbox: {
     title: "Bandeja",
     views: {

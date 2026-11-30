@@ -1,11 +1,8 @@
 import "server-only";
 import { auth } from "@clerk/nextjs/server";
 import { cache } from "react";
-import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-
-const isUniqueConstraintError = (error: unknown) =>
-  error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002";
+import { isUniqueConstraintError } from "@/lib/prisma-errors";
 
 /** Creates the row on first visit. Two parallel first requests may race: the loser re-reads. */
 const createUser = async (id: string) => {

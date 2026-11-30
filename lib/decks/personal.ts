@@ -8,6 +8,9 @@
  */
 export const PERSONAL_DECK_SLUG = "my-cards";
 
+/** Name stored in the database; the UI shows the dictionary's `decks.personal` instead. */
+export const PERSONAL_DECK_NAME = "My cards";
+
 /** Slug stored in the database for a user's personal deck. */
 export const personalDeckSlug = (userId: string) => `${PERSONAL_DECK_SLUG}-${userId}`;
 

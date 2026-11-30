@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PartOfSpeech } from "@/generated/prisma/enums";
+import { CARD_FIELD_MAX_LENGTH, type CardTextField } from "@/lib/cards/card-fields";
 
 /**
  * Format of a deck file: `content/<lang>/<deck-slug>.json`.
@@ -22,19 +23,26 @@ export const slugify = (text: string) =>
 /** Card id inside its deck: the explicit `id`, otherwise a slug of `term`. */
 const cardId = (card: { id?: string; term: string }) => card.id ?? slugify(card.term);
 
-const optionalText = z.string().trim().min(1).optional();
+const text = (field: CardTextField) => z.string().trim().min(1).max(CARD_FIELD_MAX_LENGTH[field]);
 
-export const cardFileSchema = z
-  .object({
+/**
+ * What a card says, whoever wrote it: shared by the catalog files and the "Add card" form,
+ * so both accept exactly the same content.
+ */
+export const cardContentSchema = z.object({
+  term: text("term"),
+  translation: text("translation"),
+  example: text("example").optional(),
+  exampleTranslation: text("exampleTranslation").optional(),
+  phonetic: text("phonetic").optional(),
+  partOfSpeech: z.enum(PartOfSpeech).optional(),
+  note: text("note").optional(),
+});
+
+export const cardFileSchema = cardContentSchema
+  .extend({
     /** Stable id inside the deck. Defaults to a slug of `term`; set it to rename a term safely. */
     id: z.string().regex(KEBAB_CASE, "id must be kebab-case").optional(),
-    term: z.string().trim().min(1),
-    translation: z.string().trim().min(1),
-    example: optionalText,
-    exampleTranslation: optionalText,
-    phonetic: optionalText,
-    partOfSpeech: z.enum(PartOfSpeech).optional(),
-    note: optionalText,
   })
   // A term without Latin letters or digits ("…", non-Latin scripts) slugifies to "".
   .refine((card) => cardId(card).length > 0, {
@@ -44,7 +52,7 @@ export const cardFileSchema = z
 
 export const deckFileSchema = z.object({
   name: z.string().trim().min(1),
-  description: optionalText,
+  description: z.string().trim().min(1).optional(),
   cards: z.array(cardFileSchema).min(1),
 });
 
