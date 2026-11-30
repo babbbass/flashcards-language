@@ -36,9 +36,17 @@ export const ReviewSettingsForm = ({
   );
   const [direction, setDirection] = useState(savedDirection);
   const [timeZone, setTimeZone] = useState(savedTimeZone);
+  // What the last submission sent: once a field moves away from it, its outcome no longer
+  // describes what is on screen ("Settings saved" over unsaved changes), so it is hidden
+  const [submitted, setSubmitted] = useState({ direction, timeZone });
+  const isAsSubmitted = direction === submitted.direction && timeZone === submitted.timeZone;
 
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form
+      action={formAction}
+      onSubmit={() => setSubmitted({ direction, timeZone })}
+      className="flex flex-col gap-6"
+    >
       <ReviewDirectionField
         options={directions}
         value={direction}
@@ -54,7 +62,7 @@ export const ReviewSettingsForm = ({
       <Button type="submit" size="lg" disabled={pending} className="self-start">
         {pending ? strings.pending : strings.submit}
       </Button>
-      <SettingsStatus status={state.status} strings={strings} />
+      <SettingsStatus status={isAsSubmitted ? state.status : "idle"} strings={strings} />
     </form>
   );
 };
