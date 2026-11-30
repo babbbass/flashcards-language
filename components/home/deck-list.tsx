@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getDecks } from "@/lib/decks/queries";
+import { getDeckTotals } from "@/lib/decks/queries";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { LanguageCode } from "@/lib/languages";
 import { tabHref } from "@/lib/navigation/tabs";
@@ -10,7 +10,7 @@ type Props = {
 
 /** Decks of the language with their size; the details live in the Decks tab. */
 export const DeckList = async ({ code }: Props) => {
-  const decks = await getDecks(code);
+  const decks = await getDeckTotals(code);
   const t = getDictionary(code);
 
   return (

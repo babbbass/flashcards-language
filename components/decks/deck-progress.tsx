@@ -17,14 +17,16 @@ const STATUS_COLORS: Record<DeckStatus, string> = {
 };
 
 /**
- * Where the cards of a deck stand: a stacked bar (decorative) and its legend, which carries
- * the actual numbers for everyone, screen readers included.
+ * Where the cards of a deck stand, as a small chart: a stacked bar (decorative) and its
+ * legend, which carries the actual numbers for everyone, screen readers included.
+ * The `<figure>` is named by its caption: a `<dl>` has no ARIA role that can take a name.
  */
 export const DeckProgress = ({ code, progress, total }: Props) => {
   const t = getDictionary(code).decks.progress;
 
   return (
-    <div className="flex flex-col gap-2">
+    <figure className="flex flex-col gap-2">
+      <figcaption className="sr-only">{t.label}</figcaption>
       <div
         aria-hidden="true"
         className="border-ink bg-card flex h-4 overflow-hidden rounded-full border-2"
@@ -41,7 +43,7 @@ export const DeckProgress = ({ code, progress, total }: Props) => {
               ),
           )}
       </div>
-      <dl aria-label={t.label} className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {DECK_STATUSES.map((status) => (
           <div key={status} className="flex items-center gap-1.5">
             <span
@@ -53,6 +55,6 @@ export const DeckProgress = ({ code, progress, total }: Props) => {
           </div>
         ))}
       </dl>
-    </div>
+    </figure>
   );
 };
