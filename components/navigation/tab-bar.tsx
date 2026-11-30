@@ -71,12 +71,15 @@ export const TabBar = ({ language, badges, strings }: Props) => {
             );
           }
 
-          const isActive = pathname === href;
+          const isCurrentPage = pathname === href;
+          // A screen inside the tab (e.g. /en/decks/new) keeps it lit; the home tab has none
+          const isInTab = tab.segment !== "" && pathname.startsWith(`${href}/`);
+          const isActive = isCurrentPage || isInTab;
           return (
             <li key={tab.key}>
               <Link
                 href={href}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={isCurrentPage ? "page" : isInTab ? "true" : undefined}
                 className={cn(
                   itemClass,
                   "focus-visible:ring-ring/50 outline-none focus-visible:ring-4",

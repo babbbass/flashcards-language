@@ -18,6 +18,7 @@ import {
   deckFileSchema,
   KEBAB_CASE,
 } from "@/lib/content/deck-schema";
+import { isReservedDeckSlug, PERSONAL_DECK_SLUG } from "@/lib/decks/personal";
 import { isLanguageCode, LANGUAGES, type LanguageCode } from "@/lib/languages";
 import { prisma } from "@/lib/prisma";
 
@@ -78,6 +79,9 @@ const parseDeckFile = async (languageDir: string, fileName: string): Promise<Par
     throw new Error(
       `${file}: file name must be kebab-case (it becomes the deck slug, e.g. small-talk.json)`,
     );
+  }
+  if (isReservedDeckSlug(slug)) {
+    throw new Error(`${file}: "${PERSONAL_DECK_SLUG}" is reserved for the users' personal decks`);
   }
 
   const raw = await readFile(path.join(CONTENT_DIR, languageDir, fileName), "utf8");

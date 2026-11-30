@@ -51,10 +51,59 @@ export const en = {
         text: "No review due and no new card. Come back tomorrow!",
       },
     },
-    decks: {
-      title: "Decks",
-      empty: "No deck in this language yet.",
-      cards: (count: number) => `${count} ${plural(count, { one: "card", other: "cards" })}`,
+    seeAll: "See all decks",
+  },
+  decks: {
+    title: "Decks",
+    empty: "No deck in this language yet.",
+    personal: "My cards",
+    cards: (count: number) => `${count} ${plural(count, { one: "card", other: "cards" })}`,
+    progress: {
+      label: "Your progress",
+      learning: "Learning",
+      new: "New",
+      skipped: "Skipped",
+    },
+    sortNew: (count: number) =>
+      `Sort ${count} new ${plural(count, { one: "card", other: "cards" })}`,
+  },
+  addCard: {
+    title: "New card",
+    open: "Add a card",
+    intro: "Your own cards go into “My cards”, then wait in the Inbox like the others.",
+    // Plain data (no functions): sent to the form in the browser
+    form: {
+      fields: {
+        term: "Word or expression",
+        translation: "Translation",
+        example: "Example sentence",
+        exampleTranslation: "Translation of the example",
+        phonetic: "Pronunciation",
+        partOfSpeech: "Part of speech",
+        note: "Note",
+      },
+      optional: "optional",
+      phoneticHint: "IPA, e.g. /ðə bɪl/",
+      partsOfSpeech: {
+        none: "Not specified",
+        NOUN: "Noun",
+        VERB: "Verb",
+        ADJECTIVE: "Adjective",
+        ADVERB: "Adverb",
+        PHRASAL_VERB: "Phrasal verb",
+        EXPRESSION: "Expression",
+        OTHER: "Other",
+      },
+      errors: {
+        required: "This field is required.",
+        tooLong: "This text is too long.",
+        invalid: "This value is not valid.",
+      },
+      submit: "Add the card",
+      pending: "Adding…",
+      added: "Added to your Inbox:",
+      inbox: "Go to the Inbox",
+      failed: "The card could not be saved. Please try again.",
     },
   },
   inbox: {
