@@ -4,8 +4,8 @@ type Props = {
   /** Side of the square image, in pixels. */
   size: number;
   /**
-   * Share of the side the card stack takes. Large icons keep it inside the central safe
-   * zone (Android masks them to a circle or a squircle); the favicon fills its few pixels.
+   * Share of the side the card stack takes: inside the central safe zone, since Android
+   * masks install icons to a circle or a squircle.
    */
   contentScale: number;
 };

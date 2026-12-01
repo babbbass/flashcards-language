@@ -1,10 +1,9 @@
 /**
- * Sizes of the generated app icons (`app/icon.tsx`), served at `/icon/<id>`.
- * The favicon fills its few pixels; the install icons keep the cards inside the safe zone,
- * so the same image serves as a regular and a maskable icon.
+ * Sizes of the generated install icons (`app/icon.tsx`), served at `/icon/<id>`. The cards
+ * stay inside the safe zone, so the same image serves as a regular and a maskable icon.
+ * The browser tab uses `app/favicon.ico` (the UK flag) instead.
  */
 export const APP_ICONS = [
-  { id: "32", size: 32, contentScale: 0.94 },
   { id: "192", size: 192, contentScale: 0.6 },
   { id: "512", size: 512, contentScale: 0.6 },
 ] as const;
