@@ -10,74 +10,96 @@ type Props = {
   contentScale: number;
 };
 
-/** One card of the fanned stack, as a fraction of the stack's side. */
-const STACK = [
-  { color: BRAND_COLORS.esRed, rotate: -16, left: 0.02 },
-  { color: BRAND_COLORS.ukBlue, rotate: 16, left: 0.42 },
+/** The drawing's own square: every coordinate below is in these units, whatever the size. */
+const ART_SIDE = 100;
+
+const CARD = { width: 52, height: 78, y: 11, radius: 6 } as const;
+const STROKE = 4.5;
+const SHADOW_OFFSET = 6;
+
+/** Fanned cards behind the front one, each turned around its own centre. */
+const BACK_CARDS = [
+  { color: BRAND_COLORS.esRed, x: 2, rotate: -16 },
+  { color: BRAND_COLORS.ukBlue, x: 42, rotate: 16 },
 ] as const;
 
-const CARD_WIDTH = 0.52;
-const CARD_HEIGHT = 0.78;
+const FRONT_CARD_X = (ART_SIDE - CARD.width) / 2;
+
+/** Lines of "text" on the front card, top to bottom. */
+const TEXT_LINES = [
+  { y: 33, width: 29, color: BRAND_COLORS.esYellow },
+  { y: 46, width: 36, color: BRAND_COLORS.ink },
+  { y: 59, width: 22, color: BRAND_COLORS.ink },
+] as const;
+
+const TEXT_LINE_HEIGHT = 7;
+const TEXT_INSET = 8;
 
 /**
- * The app icon, drawn for `ImageResponse` (flexbox only): a fan of neo-brutalist cards in
- * the flag colors, the front one with lines of text, on the cream paper of the theme.
+ * The app icon, for `ImageResponse`: a fan of neo-brutalist cards in the flag colors, the
+ * front one with lines of text, on the cream paper of the theme. Drawn once on a 100×100
+ * grid: the SVG scales it to any size. The view box grows around the drawing so it takes
+ * `contentScale` of the image (the safe zone margin).
  */
 export const AppIconArt = ({ size, contentScale }: Props) => {
-  const stack = size * contentScale;
-  const border = Math.max(1, Math.round(stack * 0.045));
-  const radius = stack * 0.08;
-  const cardStyle = {
-    position: "absolute",
-    top: stack * ((1 - CARD_HEIGHT) / 2),
-    width: stack * CARD_WIDTH,
-    height: stack * CARD_HEIGHT,
-    border: `${border}px solid ${BRAND_COLORS.ink}`,
-    borderRadius: radius,
-  } as const;
-  const lineStyle = { height: border * 1.6, borderRadius: border, background: BRAND_COLORS.ink };
+  const viewSide = ART_SIDE / contentScale;
+  const margin = (viewSide - ART_SIDE) / 2;
 
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: BRAND_COLORS.paper,
-      }}
+    <svg
+      width={size}
+      height={size}
+      viewBox={`${-margin} ${-margin} ${viewSide} ${viewSide}`}
+      xmlns="http://www.w3.org/2000/svg"
+      // Named without <title>: Satori would draw its text into the image
+      role="img"
+      aria-label="Flashcards"
     >
-      <div style={{ position: "relative", display: "flex", width: stack, height: stack }}>
-        {STACK.map((card) => (
-          <div
-            key={card.color}
-            style={{
-              ...cardStyle,
-              left: stack * card.left,
-              background: card.color,
-              transform: `rotate(${card.rotate}deg)`,
-            }}
-          />
-        ))}
-        <div
-          style={{
-            ...cardStyle,
-            left: stack * ((1 - CARD_WIDTH) / 2),
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            gap: stack * 0.06,
-            padding: stack * 0.08,
-            background: BRAND_COLORS.card,
-            boxShadow: `${border * 1.5}px ${border * 1.5}px 0 ${BRAND_COLORS.ink}`,
-          }}
-        >
-          <div style={{ ...lineStyle, width: "80%", background: BRAND_COLORS.esYellow }} />
-          <div style={{ ...lineStyle, width: "100%" }} />
-          <div style={{ ...lineStyle, width: "60%" }} />
-        </div>
-      </div>
-    </div>
+      <rect x={-margin} y={-margin} width={viewSide} height={viewSide} fill={BRAND_COLORS.paper} />
+      {BACK_CARDS.map((card) => (
+        <rect
+          key={card.color}
+          x={card.x}
+          y={CARD.y}
+          width={CARD.width}
+          height={CARD.height}
+          rx={CARD.radius}
+          fill={card.color}
+          stroke={BRAND_COLORS.ink}
+          strokeWidth={STROKE}
+          transform={`rotate(${card.rotate} ${card.x + CARD.width / 2} ${ART_SIDE / 2})`}
+        />
+      ))}
+      {/* Hard offset shadow of the front card (shadow-brutal) */}
+      <rect
+        x={FRONT_CARD_X + SHADOW_OFFSET}
+        y={CARD.y + SHADOW_OFFSET}
+        width={CARD.width}
+        height={CARD.height}
+        rx={CARD.radius}
+        fill={BRAND_COLORS.ink}
+      />
+      <rect
+        x={FRONT_CARD_X}
+        y={CARD.y}
+        width={CARD.width}
+        height={CARD.height}
+        rx={CARD.radius}
+        fill={BRAND_COLORS.card}
+        stroke={BRAND_COLORS.ink}
+        strokeWidth={STROKE}
+      />
+      {TEXT_LINES.map((line) => (
+        <rect
+          key={line.y}
+          x={FRONT_CARD_X + TEXT_INSET}
+          y={line.y}
+          width={line.width}
+          height={TEXT_LINE_HEIGHT}
+          rx={TEXT_LINE_HEIGHT / 2}
+          fill={line.color}
+        />
+      ))}
+    </svg>
   );
 };
