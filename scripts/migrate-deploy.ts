@@ -105,6 +105,22 @@ const assertConsistent = (local: LocalMigration[], applied: AppliedMigration[]) 
 };
 
 /**
+ * Keeps a failed migration's error in its row. Best effort: when the connection itself is
+ * gone, this write fails too, and its error must not replace the migration's (rethrown by
+ * the caller), so it is only reported.
+ */
+const saveFailureLogs = async (client: Client, id: string, migrationError: unknown) => {
+  try {
+    await client.execute({
+      sql: `UPDATE "_prisma_migrations" SET "logs" = ? WHERE "id" = ?`,
+      args: [String(migrationError), id],
+    });
+  } catch (logsError) {
+    console.error(new Error("Could not save the failure logs", { cause: logsError }));
+  }
+};
+
+/**
  * Runs one migration script, recorded like Prisma does: a row when it starts, its end time
  * when it is done. Not in a transaction: Prisma's SQLite scripts toggle `PRAGMA foreign_keys`,
  * which SQLite ignores inside one. A failure leaves the row unfinished, which blocks later runs.
@@ -120,10 +136,7 @@ const applyMigration = async (client: Client, migration: LocalMigration) => {
   try {
     await client.executeMultiple(migration.sql);
   } catch (error) {
-    await client.execute({
-      sql: `UPDATE "_prisma_migrations" SET "logs" = ? WHERE "id" = ?`,
-      args: [String(error), id],
-    });
+    await saveFailureLogs(client, id, error);
     throw new Error(`Migration "${migration.name}" failed`, { cause: error });
   }
 
