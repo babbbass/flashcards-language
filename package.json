@@ -9,6 +9,7 @@
     "lint": "biome check",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
+    "db:deploy": "tsx scripts/migrate-deploy.ts",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
     "format": "biome check --write",
