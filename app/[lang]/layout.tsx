@@ -1,11 +1,13 @@
 import { Protected } from "@/components/auth/protected";
 import { LanguageShell } from "@/components/language-shell";
-import { RootDocument, siteMetadata } from "@/components/root-document";
+import { RootDocument, siteMetadata, siteViewport } from "@/components/root-document";
 import { findLanguage, languageStaticParams } from "@/lib/language-route";
 
 export const generateStaticParams = languageStaticParams;
 
 export const metadata = siteMetadata;
+
+export const viewport = siteViewport;
 
 type Props = LayoutProps<"/[lang]">;
 
