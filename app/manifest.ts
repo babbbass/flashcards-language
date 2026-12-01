@@ -18,10 +18,10 @@ const manifest = (): MetadataRoute.Manifest => ({
   display: "standalone",
   background_color: BRAND_COLORS.paper,
   theme_color: BRAND_COLORS.paper,
-  icons: APP_ICONS.flatMap(({ id, size }) =>
+  icons: APP_ICONS.flatMap(({ id, sideInPixels }) =>
     (["any", "maskable"] as const).map((purpose) => ({
       src: appIconHref(id),
-      sizes: `${size}x${size}`,
+      sizes: `${sideInPixels}x${sideInPixels}`,
       type: "image/png",
       purpose,
     })),

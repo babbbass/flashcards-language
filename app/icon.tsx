@@ -3,9 +3,9 @@ import { AppIconArt } from "@/components/pwa/app-icon-art";
 import { APP_ICONS } from "@/lib/pwa/app-icons";
 
 export const generateImageMetadata = () =>
-  APP_ICONS.map(({ id, size }) => ({
+  APP_ICONS.map(({ id, sideInPixels }) => ({
     id,
-    size: { width: size, height: size },
+    size: { width: sideInPixels, height: sideInPixels },
     contentType: "image/png",
   }));
 
@@ -18,10 +18,10 @@ const Icon = async ({ id }: Props) => {
   const iconId = await id;
   const icon = APP_ICONS.find((appIcon) => appIcon.id === iconId) ?? APP_ICONS[0];
 
-  return new ImageResponse(<AppIconArt size={icon.size} contentScale={icon.contentScale} />, {
-    width: icon.size,
-    height: icon.size,
-  });
+  return new ImageResponse(
+    <AppIconArt sideInPixels={icon.sideInPixels} safeZoneScale={icon.safeZoneScale} />,
+    { width: icon.sideInPixels, height: icon.sideInPixels },
+  );
 };
 
 export default Icon;
