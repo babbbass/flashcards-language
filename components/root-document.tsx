@@ -1,10 +1,11 @@
 import { ClerkProvider } from "@clerk/nextjs";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo_Black, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
 import { clerkAppearance } from "@/lib/auth/appearance";
 import { SIGN_IN_URL, SIGN_UP_URL } from "@/lib/auth/routes";
+import { APP_DESCRIPTION, APP_NAME, BRAND_COLORS } from "@/lib/pwa/brand";
 
 // Body & UI text
 const spaceGrotesk = Space_Grotesk({
@@ -20,8 +21,15 @@ const archivoBlack = Archivo_Black({
 });
 
 export const siteMetadata: Metadata = {
-  title: "Flashcards",
-  description: "Learn languages with spaced-repetition flashcards",
+  title: APP_NAME,
+  description: APP_DESCRIPTION,
+  // Installed on iOS: opens full screen, named like the manifest
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
+};
+
+/** Browser and installed-app chrome in the theme's paper color. */
+export const siteViewport: Viewport = {
+  themeColor: BRAND_COLORS.paper,
 };
 
 type Props = {
