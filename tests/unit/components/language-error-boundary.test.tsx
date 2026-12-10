@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { LanguageErrorBoundary } from "@/components/language-error-boundary";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 
-jest.mock("next/navigation", () => ({ useParams: () => ({ lang: "es" }) }));
+jest.mock("next/navigation", () => ({ useParams: () => ({ uiLocale: "es" }) }));
 
 const Broken = (): never => {
   throw new Error("database unreachable");

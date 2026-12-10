@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegments } from "next/navigation";
 import type { ReactNode } from "react";
 import { LanguageSwitchLink } from "@/components/language-switch-link";
 import type { Language } from "@/lib/languages";
@@ -29,7 +29,9 @@ const itemClass =
  * Desktop (md+): sticky sidebar on the left, topped by the language flag. Same items either way.
  */
 export const TabBar = ({ language, badges, strings }: Props) => {
-  const pathname = usePathname();
+  // Route segments below the language, not the URL: `proxy.ts` rewrites it, so the
+  // prerendered pathname would not match the browser's
+  const [tabSegment = "", ...innerSegments] = useSelectedLayoutSegments();
   const { code } = language;
 
   return (
@@ -66,10 +68,10 @@ export const TabBar = ({ language, badges, strings }: Props) => {
             );
           }
 
-          const isCurrentPage = pathname === href;
-          // A screen inside the tab (e.g. /en/decks/new) keeps it lit; the home tab has none
-          const isInTab = tab.segment !== "" && pathname.startsWith(`${href}/`);
-          const isActive = isCurrentPage || isInTab;
+          const isActive = tabSegment === tab.segment;
+          const isCurrentPage = isActive && innerSegments.length === 0;
+          // A screen inside the tab (e.g. /en/decks/new) keeps it lit
+          const isInTab = isActive && !isCurrentPage;
           return (
             <li key={tab.key}>
               <Link

@@ -33,14 +33,14 @@ export const siteViewport: Viewport = {
 };
 
 type Props = {
-  /** Language of the whole page (WCAG 3.1.1): "en" outside a language, the studied one inside. */
+  /** Language of the whole page (WCAG 3.1.1): "en" outside a language, the interface language inside. */
   lang: string;
   children: ReactNode;
 };
 
 /**
  * `<html>` + `<body>` shared by every root layout. The app has several root layouts
- * (`app/(global)` and `app/[lang]`) precisely so each can declare its own page language.
+ * (`app/(global)` and `app/[uiLocale]/[lang]`) precisely so each can declare its own page language.
  */
 export const RootDocument = ({ lang, children }: Props) => (
   <html

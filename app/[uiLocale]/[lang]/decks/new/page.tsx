@@ -4,7 +4,7 @@ import { AddCardSkeleton } from "@/components/add-card/add-card-skeleton";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { languageFromParam } from "@/lib/language-route";
 
-type Props = PageProps<"/[lang]/decks/new">;
+type Props = PageProps<"/[uiLocale]/[lang]/decks/new">;
 
 /**
  * "Add card": a private card for the user's personal deck. The language is checked BEFORE
