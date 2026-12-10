@@ -28,9 +28,12 @@ const useInstallMethod = () => {
   const platform = useSyncExternalStore(subscribeToNothing, readPlatform, () => null);
 
   const install = async () => {
-    if (deferredPrompt) {
-      await deferredPrompt.prompt();
+    // Read from the store, not from the render: a second tap must find it already taken
+    const offer = installPromptStore.get();
+    if (offer) {
+      // An offer works once: take it before waiting for the browser's answer
       installPromptStore.clear();
+      await offer.prompt();
     }
   };
 

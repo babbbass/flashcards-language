@@ -98,14 +98,17 @@ describe("InstallPopup", () => {
     expect(popup()).not.toBeInTheDocument();
   });
 
-  it("does not cover a review", () => {
-    mockSegments = ["review"];
-    render(<InstallPopup strings={strings} />);
-    offerInstall();
-    waitForTheOffer();
+  it.each([[["review"]], [["inbox"]], [["decks", "new"]]])(
+    "stays out of the way on the segments %j",
+    (segments) => {
+      mockSegments = segments;
+      render(<InstallPopup strings={strings} />);
+      offerInstall();
+      waitForTheOffer();
 
-    expect(popup()).not.toBeInTheDocument();
-  });
+      expect(popup()).not.toBeInTheDocument();
+    },
+  );
 
   it("explains how to install on iOS", () => {
     jest.spyOn(navigator, "userAgent", "get").mockReturnValue("iPhone");

@@ -11,16 +11,19 @@ type Props = {
   strings: Dictionary["install"];
 };
 
+/** Screens where the user is busy, with controls at the bottom that the pop-up would cover. */
+const BUSY_SCREENS = new Set(["review", "inbox", "decks/new"]);
+
 /**
  * Offers to install the app, a few seconds in, when it is not installed. Not modal: it sits
- * above the tab bar and takes no focus. Never during a review, whose answers it would cover.
+ * above the tab bar and takes no focus.
  */
 const InstallPopup = ({ strings }: Props) => {
   const { method, install, dismiss } = useInstallOffer();
-  const [tabSegment] = useSelectedLayoutSegments();
+  const screen = useSelectedLayoutSegments().join("/");
   const titleId = useId();
 
-  if (!method || tabSegment === "review") {
+  if (!method || BUSY_SCREENS.has(screen)) {
     return null;
   }
 

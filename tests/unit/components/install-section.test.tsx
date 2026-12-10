@@ -26,6 +26,7 @@ beforeEach(() => {
 
 afterEach(() => {
   act(() => installPromptStore.clear());
+  prompt.mockClear();
 });
 
 describe("InstallSection", () => {
@@ -40,6 +41,19 @@ describe("InstallSection", () => {
 
     expect(prompt).toHaveBeenCalled();
     expect(button()).not.toBeInTheDocument();
+  });
+
+  it("asks the browser once, however fast the user taps", async () => {
+    render(<InstallSection strings={strings} />);
+    offerInstall();
+    const installButton = screen.getByRole("button", { name: strings.confirm });
+
+    await act(async () => {
+      fireEvent.click(installButton);
+      fireEvent.click(installButton);
+    });
+
+    expect(prompt).toHaveBeenCalledTimes(1);
   });
 
   it("is absent in the installed app", () => {
