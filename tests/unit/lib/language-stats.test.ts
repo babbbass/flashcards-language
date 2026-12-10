@@ -1,5 +1,4 @@
 /** @jest-environment node */
-import { cardsAwaitingReview } from "@/lib/cards/visibility";
 import { prisma } from "@/lib/prisma";
 import { getLanguageStats } from "@/lib/stats/language-stats";
 
@@ -40,7 +39,15 @@ describe("getLanguageStats", () => {
     await getLanguageStats("en");
 
     expect(prisma.userCard.count).toHaveBeenCalledWith({
-      where: cardsAwaitingReview("user-1", "en", NOW),
+      where: {
+        userId: "user-1",
+        status: "LEARNING",
+        card: { deck: { languageCode: "en" }, OR: [{ ownerId: null }, { ownerId: "user-1" }] },
+        OR: [
+          { discoveredAt: null },
+          { discoveredAt: { not: null }, reviewState: { due: { lte: NOW } } },
+        ],
+      },
     });
   });
 });

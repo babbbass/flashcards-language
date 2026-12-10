@@ -13,7 +13,11 @@ type Props = {
 };
 
 export const ReviewTabBadge = ({ code, serverWaitingCount, serverCountedAt }: Props) => {
-  const finishedTotal = useSyncExternalStore(finishedCards.subscribe, finishedCards.total, () => 0);
+  const finishedTotal = useSyncExternalStore(
+    finishedCards.subscribe,
+    () => finishedCards.total(code),
+    () => 0,
+  );
   const [baseline, setBaseline] = useState({ serverCountedAt, finishedTotal });
   const isNewServerCount = baseline.serverCountedAt !== serverCountedAt;
   if (isNewServerCount) {

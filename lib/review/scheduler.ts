@@ -2,11 +2,11 @@ import { DefaultScheduler, type DefaultSchedulerCard, Rating, State } from "ts-f
 
 /**
  * FSRS scheduling, shared by the server (source of truth, saved on each answer) and the
- * browser (intervals shown on the rating buttons, cards coming back within the session).
+ * browser (intervals shown on the rating buttons, schedule of a card kept in the session).
  * Both sides run the same pure code with the same settings, so they agree without a round trip.
  *
  * FSRS-6 (the model Anki ships): its card matches `ReviewState` column for column and it honours
- * the short learning steps below. Fuzz is off so the server and the preview give the same dates.
+ * the learning steps below. Fuzz is off so the server and the preview give the same dates.
  */
 
 /** The four answers, in button order (Prisma `Rating` values). */
@@ -39,11 +39,8 @@ const FSRS_STATUS = {
   RELEARNING: "learning",
 } as const;
 
-/**
- * A card that comes back within this delay is shown again in the same session (learning
- * steps of 1 and 10 minutes), a little early if nothing else is left, like Anki's "learn ahead".
- */
-export const LEARN_AHEAD_MS = 20 * 60 * 1000;
+/** "Again" is the only answer that keeps a card in the session; the others send it away. */
+export const staysInSession = (grade: Grade) => grade === "AGAIN";
 
 /** The scheduling columns of `ReviewState`. */
 export type Schedule = {
@@ -75,7 +72,8 @@ const toSchedule = (card: FsrsCard): Schedule => ({
 const createScheduler = async () => {
   const fsrs = await DefaultScheduler({
     version: "FSRS-6",
-    learningSteps: ["1m", "10m"],
+    // A new card answered "Hard" comes back in 12 hours, "Good" the next day
+    learningSteps: ["1m", "1d"],
     relearningSteps: ["10m"],
     enableFuzz: false,
   });
