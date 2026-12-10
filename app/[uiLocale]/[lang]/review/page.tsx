@@ -18,8 +18,8 @@ const ReviewPage = async ({ params }: Props) => {
   const interfaceLocale = resolveUiLocale(uiLocale, language.code);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 sm:p-6">
-      <h1 className="text-4xl">{getDictionary(interfaceLocale).review.title}</h1>
+    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4 sm:gap-6 sm:p-6">
+      <h1 className="text-2xl sm:text-4xl">{getDictionary(interfaceLocale).review.title}</h1>
       <Suspense fallback={<ReviewSkeleton />}>
         <ReviewContent language={language} uiLocale={interfaceLocale} />
       </Suspense>

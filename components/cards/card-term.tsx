@@ -9,7 +9,7 @@ type Props = {
 /** The word or expression in the studied language, with its pronunciation. */
 export const CardTerm = ({ card, code }: Props) => (
   <div className="flex flex-col items-center gap-1">
-    <p lang={code} className="font-heading text-4xl leading-tight break-words sm:text-5xl">
+    <p lang={code} className="font-heading text-3xl leading-tight break-words sm:text-5xl">
       {card.term}
     </p>
     {card.phonetic && <p className="text-muted-foreground">{card.phonetic}</p>}
