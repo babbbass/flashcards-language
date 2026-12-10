@@ -1,3 +1,6 @@
 "use client";
 
-export { LanguageErrorScreen as default } from "@/components/language-error-screen";
+import { LanguageErrorScreen } from "@/components/language-error-screen";
+
+/** A page of a language failed. */
+export default LanguageErrorScreen;
