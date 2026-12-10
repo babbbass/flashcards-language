@@ -200,7 +200,6 @@ export const en = {
       reveal: "Show answer",
       rate: "How well did you remember it?",
       grades: { AGAIN: "Again", HARD: "Hard", GOOD: "Good", EASY: "Easy" },
-      example: "Example",
       note: "Note",
       spaceKey: "Space",
       saveError: "An answer could not be saved. Reload the page to continue.",

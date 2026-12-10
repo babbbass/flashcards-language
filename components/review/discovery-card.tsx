@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { ActionBar } from "@/components/action-bar";
-import { CardDetails } from "@/components/cards/card-details";
-import { CardTerm } from "@/components/cards/card-term";
-import { CardTranslation } from "@/components/cards/card-translation";
+import { CardNote } from "@/components/cards/card-note";
+import { CardTermSide } from "@/components/cards/card-term-side";
+import { CardTranslationSide } from "@/components/cards/card-translation-side";
 import { FlashCard } from "@/components/cards/flash-card";
 import { Kbd } from "@/components/kbd";
 import { Button } from "@/components/ui/button";
@@ -31,9 +31,10 @@ export const DiscoveryCard = ({ card, code, nativeLanguage, strings, onDone }: P
   return (
     <>
       <FlashCard eyebrow={strings.discover.eyebrow}>
-        <CardTerm card={card} code={code} />
-        <CardTranslation translation={card.translation} nativeLanguage={nativeLanguage} />
-        <CardDetails card={card} code={code} nativeLanguage={nativeLanguage} labels={strings} />
+        <CardTermSide card={card} code={code} />
+        <hr className="border-ink w-full border-t-2 border-dashed" />
+        <CardTranslationSide card={card} nativeLanguage={nativeLanguage} />
+        <CardNote note={card.note} label={strings.note} />
       </FlashCard>
       <ActionBar>
         <Button

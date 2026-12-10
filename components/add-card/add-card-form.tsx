@@ -28,9 +28,9 @@ type FieldLanguage = "target" | "native" | "none";
 /** Text fields in display order. The part of speech comes after them. */
 const TEXT_FIELDS: { name: CardTextFieldName; multiline: boolean; language: FieldLanguage }[] = [
   { name: "term", multiline: false, language: "target" },
-  { name: "translation", multiline: false, language: "native" },
-  { name: "phonetic", multiline: false, language: "none" },
   { name: "example", multiline: true, language: "target" },
+  { name: "phonetic", multiline: false, language: "none" },
+  { name: "translation", multiline: false, language: "native" },
   { name: "exampleTranslation", multiline: true, language: "native" },
   { name: "note", multiline: true, language: "native" },
 ];

@@ -1,5 +1,6 @@
 import { AddCardForm } from "@/components/add-card/add-card-form";
 import { requireUser } from "@/lib/auth/current-user";
+import { withNativeLanguageLabels } from "@/lib/cards/native-field-labels";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { inboxHref } from "@/lib/inbox/views";
 import type { Language } from "@/lib/languages";
@@ -20,7 +21,11 @@ export const AddCardContent = async ({ language }: Props) => {
       code={language.code}
       nativeLanguage={nativeLanguage}
       inboxHref={inboxHref(language.code, { view: "new" })}
-      strings={getDictionary(language.code).addCard.form}
+      strings={withNativeLanguageLabels(
+        getDictionary(language.code).addCard.form,
+        nativeLanguage,
+        language.ttsLocale,
+      )}
     />
   );
 };
