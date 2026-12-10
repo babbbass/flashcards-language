@@ -14,7 +14,7 @@ import type { SessionItem } from "@/lib/review/queries";
 
 type Props = {
   code: LanguageCode;
-  /** Locale of numbers and units (`language.ttsLocale`). */
+  /** Interface locale, for plurals and interval units. */
   locale: string;
   nativeLanguage: string;
   direction: Direction;

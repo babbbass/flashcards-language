@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { ReviewContent } from "@/components/review/review-content";
 import { ReviewSkeleton } from "@/components/review/review-skeleton";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { resolveUiLocale } from "@/lib/i18n/ui-locales";
 import { languageFromParam } from "@/lib/language-route";
 
 type Props = PageProps<"/[uiLocale]/[lang]/review">;
@@ -12,13 +13,15 @@ type Props = PageProps<"/[uiLocale]/[lang]/review">;
  * streams in, so the tab opens instantly.
  */
 const ReviewPage = async ({ params }: Props) => {
-  const language = languageFromParam((await params).lang);
+  const { lang, uiLocale } = await params;
+  const language = languageFromParam(lang);
+  const interfaceLocale = resolveUiLocale(uiLocale, language.code);
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 sm:p-6">
-      <h1 className="text-4xl">{getDictionary(language.code).review.title}</h1>
+      <h1 className="text-4xl">{getDictionary(interfaceLocale).review.title}</h1>
       <Suspense fallback={<ReviewSkeleton />}>
-        <ReviewContent language={language} />
+        <ReviewContent language={language} uiLocale={interfaceLocale} />
       </Suspense>
     </main>
   );
