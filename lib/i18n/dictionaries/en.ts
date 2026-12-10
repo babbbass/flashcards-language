@@ -72,8 +72,15 @@ export const en = {
   decks: {
     title: "Decks",
     empty: "No deck in this language yet.",
+    emptyDeck: "No card in this deck yet.",
     personal: "My cards",
     cards: (count: number) => `${count} ${plural(count, { one: "card", other: "cards" })}`,
+    // Status of a single card (the progress legend below counts several)
+    cardStatus: {
+      learning: "Learning",
+      new: "New",
+      skipped: "Skipped",
+    },
     progress: {
       label: "Your progress",
       learning: "Learning",
@@ -154,6 +161,12 @@ export const en = {
     },
     account: { title: "Account", signOut: "Sign out" },
   },
+  pagination: {
+    label: "Pages",
+    previous: "Previous",
+    next: "Next",
+    page: (page: number, pageCount: number) => `Page ${page} of ${pageCount}`,
+  },
   inbox: {
     title: "Inbox",
     views: {
@@ -169,12 +182,6 @@ export const en = {
     decks: {
       label: "Filter by deck",
       all: "All decks",
-    },
-    pagination: {
-      label: "Pages",
-      previous: "Previous",
-      next: "Next",
-      page: (page: number, pageCount: number) => `Page ${page} of ${pageCount}`,
     },
     empty: {
       new: "No new card: everything has been sorted.",

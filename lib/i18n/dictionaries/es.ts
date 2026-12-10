@@ -70,8 +70,15 @@ export const es: Dictionary = {
   decks: {
     title: "Mazos",
     empty: "Todavía no hay mazos en este idioma.",
+    emptyDeck: "Todavía no hay tarjetas en este mazo.",
     personal: "Mis tarjetas",
     cards: (count) => `${count} ${plural(count, { one: "tarjeta", other: "tarjetas" })}`,
+    // Status of a single card (the progress legend below counts several)
+    cardStatus: {
+      learning: "Aprendiendo",
+      new: "Nueva",
+      skipped: "Descartada",
+    },
     progress: {
       label: "Tu progreso",
       learning: "Aprendiendo",
@@ -150,6 +157,12 @@ export const es: Dictionary = {
     },
     account: { title: "Cuenta", signOut: "Cerrar sesión" },
   },
+  pagination: {
+    label: "Páginas",
+    previous: "Anterior",
+    next: "Siguiente",
+    page: (page, pageCount) => `Página ${page} de ${pageCount}`,
+  },
   inbox: {
     title: "Bandeja",
     views: {
@@ -165,12 +178,6 @@ export const es: Dictionary = {
     decks: {
       label: "Filtrar por mazo",
       all: "Todos los mazos",
-    },
-    pagination: {
-      label: "Páginas",
-      previous: "Anterior",
-      next: "Siguiente",
-      page: (page, pageCount) => `Página ${page} de ${pageCount}`,
     },
     empty: {
       new: "No hay tarjetas nuevas: todo está ordenado.",

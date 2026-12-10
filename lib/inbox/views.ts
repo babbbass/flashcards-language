@@ -41,12 +41,6 @@ export const INBOX_PARAMS = { view: "view", deck: "deck", page: "page" } as cons
 export const isInboxView = (value: unknown): value is InboxView =>
   INBOX_VIEWS.some((view) => view === value);
 
-/** Page number from the URL: anything but a whole number ≥ 1 means the first page. */
-export const parsePage = (value: string | undefined) => {
-  const page = Number(value);
-  return Number.isInteger(page) && page >= 1 ? page : 1;
-};
-
 /**
  * URL of an Inbox list; the defaults (new cards, all decks, first page) stay out of the
  * query string. Changing the list or the deck leaves out `page`: a new list starts at page 1.

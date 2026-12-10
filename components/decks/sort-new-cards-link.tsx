@@ -23,7 +23,8 @@ export const SortNewCardsLink = ({ code, uiLocale, deck }: Props) => {
   return (
     <Button
       variant="outline"
-      className="self-start"
+      // Above the link that makes the whole deck card clickable
+      className="relative z-10 self-start"
       nativeButton={false}
       render={<Link href={inboxHref(code, { view: "new", deck: deck.slug })} />}
     >

@@ -4,30 +4,21 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { UiLocale } from "@/lib/i18n/ui-locales";
-import type { Inbox } from "@/lib/inbox/queries";
-import { type InboxView, inboxHref } from "@/lib/inbox/views";
-import type { LanguageCode } from "@/lib/languages";
 
 type Props = {
-  code: LanguageCode;
   uiLocale: UiLocale;
-  view: InboxView;
-  deck: Inbox["activeDeck"];
-  pagination: Inbox["pagination"];
+  page: number;
+  pageCount: number;
+  /** URL of a page of the list. */
+  hrefOf: (page: number) => string;
 };
 
 /**
- * Previous / next page of the current Inbox list. Hidden when everything fits on one page;
- * at either end the button is disabled rather than a link to nowhere (no dead links).
+ * Previous / next page of a list. Hidden when everything fits on one page; at either end the
+ * button is disabled rather than a link to nowhere (no dead links).
  */
-export const InboxPagination = ({
-  code,
-  uiLocale,
-  view,
-  deck,
-  pagination: { page, pageCount },
-}: Props) => {
-  const paginationStrings = getDictionary(uiLocale).inbox.pagination;
+const Pagination = ({ uiLocale, page, pageCount, hrefOf }: Props) => {
+  const paginationStrings = getDictionary(uiLocale).pagination;
 
   if (pageCount <= 1) {
     return null;
@@ -39,7 +30,7 @@ export const InboxPagination = ({
         variant="outline"
         size="lg"
         nativeButton={false}
-        render={<Link href={inboxHref(code, { view, deck, page: target })} />}
+        render={<Link href={hrefOf(target)} />}
       >
         {children}
       </Button>
@@ -69,3 +60,5 @@ export const InboxPagination = ({
     </nav>
   );
 };
+
+export default Pagination;
