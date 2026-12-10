@@ -1,3 +1,5 @@
+import type { LanguageCode } from "@/lib/languages";
+
 /**
  * The user's personal deck ("My cards"), one per user and language.
  *
@@ -30,3 +32,10 @@ export const deckDisplayName = (
   deck: { name: string; isPersonal: boolean },
   personalDeckName: string,
 ) => (deck.isPersonal ? personalDeckName : deck.name);
+
+/**
+ * `lang` of a deck's name and description (WCAG 3.1.2): catalog decks are written in the
+ * language studied; the personal deck is named by the interface, so it inherits the page's.
+ */
+export const deckContentLang = (deck: { isPersonal: boolean }, code: LanguageCode) =>
+  deck.isPersonal ? undefined : code;
