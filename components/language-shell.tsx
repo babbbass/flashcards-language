@@ -28,7 +28,7 @@ export const LanguageShell = ({ language, uiLocale, children }: Props) => {
   return (
     <div data-lang={language.code} className="flex flex-1 flex-col md:flex-row">
       <BackgroundSlot>
-        <RememberLanguage code={language.code} />
+        <RememberLanguage code={language.code} uiLocale={uiLocale} />
       </BackgroundSlot>
       <TabBar
         language={language}

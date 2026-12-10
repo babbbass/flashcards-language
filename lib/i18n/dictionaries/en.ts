@@ -113,9 +113,13 @@ export const en = {
   },
   profile: {
     title: "Profile",
-    settings: "Review settings",
+    settings: "Settings",
     // Plain data (no functions): sent to the settings form in the browser
     form: {
+      uiLanguage: {
+        label: "Interface language",
+        hint: "Menus, buttons and messages. Your cards stay as they are.",
+      },
       direction: {
         legend: "Card direction",
         hint: "Switch anytime: your cards keep their progress.",
