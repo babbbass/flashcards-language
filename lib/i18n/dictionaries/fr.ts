@@ -164,7 +164,7 @@ export const fr: Dictionary = {
     list: {
       label: "Cartes",
       selectAll: "Tout sélectionner",
-      selected: "sélectionnées",
+      selected: "dans la sélection",
       decisions: {
         learn: "Apprendre la liste",
         skip: "Écarter",
