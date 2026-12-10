@@ -32,6 +32,7 @@ pnpm dev                   # http://localhost:3000
 | --- | --- |
 | `pnpm dev` / `pnpm build` / `pnpm start` | Next.js |
 | `pnpm lint` / `pnpm format` / `pnpm typecheck` | Biome check, Biome fix, tsc |
+| `pnpm test` / `pnpm test:watch` | Jest unit tests (`tests/unit`) |
 | `pnpm db:migrate` | Create and apply a migration locally (`prisma migrate dev`) |
 | `pnpm db:deploy` | Apply pending migrations to the database in `DATABASE_URL` (Turso) |
 | `pnpm cards:import` | Upsert the card catalog (`--dry-run` to validate only) |
