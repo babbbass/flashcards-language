@@ -4,7 +4,7 @@ import { HomeSkeleton } from "@/components/home/home-skeleton";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { languageFromParam } from "@/lib/language-route";
 
-type Props = PageProps<"/[lang]">;
+type Props = PageProps<"/[uiLocale]/[lang]">;
 
 /**
  * Language home. The language is checked BEFORE the Suspense boundary, so an unknown code

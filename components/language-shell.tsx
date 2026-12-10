@@ -5,10 +5,12 @@ import { StatsTabBadge } from "@/components/navigation/stats-tab-badge";
 import { TabBar } from "@/components/navigation/tab-bar";
 import { RememberLanguage } from "@/components/remember-language";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { UiLocale } from "@/lib/i18n/ui-locales";
 import type { Language } from "@/lib/languages";
 
 type Props = {
   language: Language;
+  uiLocale: UiLocale;
   children: ReactNode;
 };
 
@@ -20,8 +22,8 @@ type Props = {
  * The frame awaits nothing, so it is prerendered and painted at once. What needs the database
  * (the badges, the last language) streams into its own slot and never holds the page back.
  */
-export const LanguageShell = ({ language, children }: Props) => {
-  const dictionary = getDictionary(language.code);
+export const LanguageShell = ({ language, uiLocale, children }: Props) => {
+  const dictionary = getDictionary(uiLocale);
 
   return (
     <div data-lang={language.code} className="flex flex-1 flex-col md:flex-row">
@@ -33,12 +35,12 @@ export const LanguageShell = ({ language, children }: Props) => {
         badges={{
           inbox: (
             <BackgroundSlot>
-              <StatsTabBadge code={language.code} stat="inbox" />
+              <StatsTabBadge code={language.code} uiLocale={uiLocale} stat="inbox" />
             </BackgroundSlot>
           ),
           review: (
             <BackgroundSlot>
-              <StatsTabBadge code={language.code} stat="toReview" />
+              <StatsTabBadge code={language.code} uiLocale={uiLocale} stat="toReview" />
             </BackgroundSlot>
           ),
         }}
@@ -55,7 +57,7 @@ export const LanguageShell = ({ language, children }: Props) => {
         level with the first tab (Home), below the flag (24px margin + 40px + 16px list padding).
       */}
       <div className="relative flex flex-1 flex-col pb-28 md:order-last md:pt-14 md:pb-0">
-        <LanguageHeader language={language} />
+        <LanguageHeader language={language} uiLocale={uiLocale} />
         {children}
       </div>
     </div>

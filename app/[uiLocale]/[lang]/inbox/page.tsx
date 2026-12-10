@@ -4,7 +4,7 @@ import { InboxSkeleton } from "@/components/inbox/inbox-skeleton";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { languageFromParam } from "@/lib/language-route";
 
-type Props = PageProps<"/[lang]/inbox">;
+type Props = PageProps<"/[uiLocale]/[lang]/inbox">;
 
 /**
  * Inbox: every new card lands here before it is learned. The language is checked BEFORE

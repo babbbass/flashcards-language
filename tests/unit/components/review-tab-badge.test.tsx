@@ -4,6 +4,7 @@ import { finishedCards } from "@/lib/review/finished-cards";
 
 const badge = (serverWaitingCount: number, serverCountedAt: number) => (
   <ReviewTabBadge
+    uiLocale="en"
     code="en"
     serverWaitingCount={serverWaitingCount}
     serverCountedAt={serverCountedAt}

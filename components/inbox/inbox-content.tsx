@@ -9,7 +9,7 @@ import type { Language } from "@/lib/languages";
 
 type Props = {
   language: Language;
-  searchParams: PageProps<"/[lang]/inbox">["searchParams"];
+  searchParams: PageProps<"/[uiLocale]/[lang]/inbox">["searchParams"];
 };
 
 /** Reads a single-valued query param: `?deck=a&deck=b` keeps the first one. */

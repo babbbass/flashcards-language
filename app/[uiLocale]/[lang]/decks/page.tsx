@@ -5,7 +5,7 @@ import { DecksSkeleton } from "@/components/decks/decks-skeleton";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { languageFromParam } from "@/lib/language-route";
 
-type Props = PageProps<"/[lang]/decks">;
+type Props = PageProps<"/[uiLocale]/[lang]/decks">;
 
 /**
  * Decks: every deck of the language the user can see, with where its cards stand, and the

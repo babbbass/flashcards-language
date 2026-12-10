@@ -15,7 +15,7 @@ type Tab = {
 
 /**
  * Bottom tab bar on mobile, sidebar on desktop: same config, single source of truth.
- * Labels live in the dictionaries (`nav.tabs[key]`), in the language being studied.
+ * Labels live in the dictionaries (`nav.tabs[key]`), in the interface language.
  */
 export const TABS: readonly Tab[] = [
   { key: "home", icon: House, segment: "", built: true },

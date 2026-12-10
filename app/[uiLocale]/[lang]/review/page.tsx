@@ -4,7 +4,7 @@ import { ReviewSkeleton } from "@/components/review/review-skeleton";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { languageFromParam } from "@/lib/language-route";
 
-type Props = PageProps<"/[lang]/review">;
+type Props = PageProps<"/[uiLocale]/[lang]/review">;
 
 /**
  * Review: discover the cards picked in the Inbox, then answer the due ones (FSRS).

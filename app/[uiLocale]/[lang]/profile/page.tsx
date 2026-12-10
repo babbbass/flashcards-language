@@ -4,7 +4,7 @@ import { ProfileSkeleton } from "@/components/profile/profile-skeleton";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { languageFromParam } from "@/lib/language-route";
 
-type Props = PageProps<"/[lang]/profile">;
+type Props = PageProps<"/[uiLocale]/[lang]/profile">;
 
 /**
  * Profile: the review settings (card direction, time zone) and the account. The language is
