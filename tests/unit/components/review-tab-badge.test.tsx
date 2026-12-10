@@ -2,8 +2,12 @@ import { act, render } from "@testing-library/react";
 import { ReviewTabBadge } from "@/components/navigation/review-tab-badge";
 import { finishedCards } from "@/lib/review/finished-cards";
 
-const badge = (count: number, countedAt: number) => (
-  <ReviewTabBadge code="en" count={count} countedAt={countedAt} />
+const badge = (serverWaitingCount: number, serverCountedAt: number) => (
+  <ReviewTabBadge
+    code="en"
+    serverWaitingCount={serverWaitingCount}
+    serverCountedAt={serverCountedAt}
+  />
 );
 
 describe("ReviewTabBadge", () => {

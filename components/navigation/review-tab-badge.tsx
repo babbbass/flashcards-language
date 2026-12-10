@@ -8,27 +8,25 @@ import { finishedCards } from "@/lib/review/finished-cards";
 
 type Props = {
   code: LanguageCode;
-  /** Cards waiting according to the server… */
-  count: number;
-  /** …and when it counted them: a newer count replaces what was subtracted from the old one. */
-  countedAt: number;
+  serverWaitingCount: number;
+  serverCountedAt: number;
 };
 
-/** The Review tab's counter, going down as cards are finished. */
-export const ReviewTabBadge = ({ code, count, countedAt }: Props) => {
-  const finished = useSyncExternalStore(
+export const ReviewTabBadge = ({ code, serverWaitingCount, serverCountedAt }: Props) => {
+  const finishedTotal = useSyncExternalStore(
     finishedCards.subscribe,
     () => finishedCards.total(code),
     () => 0,
   );
-  const [baseline, setBaseline] = useState({ countedAt, finished });
-  if (baseline.countedAt !== countedAt) {
-    setBaseline({ countedAt, finished });
+  const [baseline, setBaseline] = useState({ serverCountedAt, finishedTotal });
+  const isNewServerCount = baseline.serverCountedAt !== serverCountedAt;
+  if (isNewServerCount) {
+    setBaseline({ serverCountedAt, finishedTotal });
   }
-  const remaining =
-    baseline.countedAt === countedAt ? count - (finished - baseline.finished) : count;
+  const finishedSinceServerCount = isNewServerCount ? 0 : finishedTotal - baseline.finishedTotal;
+  const remainingCount = serverWaitingCount - finishedSinceServerCount;
 
-  return remaining > 0 ? (
-    <TabBadge count={remaining} label={getDictionary(code).nav.items(remaining)} />
+  return remainingCount > 0 ? (
+    <TabBadge count={remainingCount} label={getDictionary(code).nav.items(remainingCount)} />
   ) : null;
 };
