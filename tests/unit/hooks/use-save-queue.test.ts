@@ -75,6 +75,26 @@ describe("useSaveQueue", () => {
     expect(result.current.saving).toBe(false);
   });
 
+  it("leaves a save queued after a sync to the next one", async () => {
+    const { result } = renderQueue();
+    const first = deferredSave();
+    const second = deferredSave();
+
+    act(() => {
+      result.current.save(first.send);
+      result.current.sync();
+      result.current.save(second.send);
+    });
+    await act(async () => first.resolve({ ok: true }));
+
+    expect(mockRefresh).not.toHaveBeenCalled();
+
+    await act(async () => second.resolve({ ok: true }));
+    await act(async () => result.current.sync());
+
+    expect(mockRefresh).toHaveBeenCalledTimes(1);
+  });
+
   it.each([
     ["is refused", async () => ({ ok: false })],
     [

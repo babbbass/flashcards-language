@@ -12,9 +12,8 @@ type Props = {
 };
 
 /**
- * Data part of the Profile tab. The settings form gets ready-made strings and options
- * (dictionaries never ship to the browser); the time zones come from the server so the
- * list is the one the action validates against.
+ * Data part of the Profile tab. The settings form gets ready-made strings and options;
+ * the time zones come from the server so the list is the one the action validates against.
  */
 export const ProfileContent = async ({ language }: Props) => {
   const user = await requireUser();

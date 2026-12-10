@@ -49,13 +49,13 @@ describe("useReviewSession", () => {
 
   it("counts a card as finished only when it leaves the session", async () => {
     const { result } = await renderSession();
-    const before = finishedCards.total();
+    const before = finishedCards.total("en");
 
     await act(async () => result.current.answer("AGAIN"));
-    expect(finishedCards.total()).toBe(before);
+    expect(finishedCards.total("en")).toBe(before);
 
     await act(async () => result.current.answer("EASY"));
-    expect(finishedCards.total()).toBe(before + 1);
+    expect(finishedCards.total("en")).toBe(before + 1);
   });
 
   it('keeps a card answered "Again" at the end of the queue', async () => {

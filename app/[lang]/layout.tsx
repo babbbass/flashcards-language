@@ -1,4 +1,5 @@
 import { Protected } from "@/components/auth/protected";
+import { LanguageErrorBoundary } from "@/components/language-error-boundary";
 import { LanguageShell } from "@/components/language-shell";
 import { RootDocument, siteMetadata, siteViewport } from "@/components/root-document";
 import { findLanguage, languageStaticParams } from "@/lib/language-route";
@@ -30,7 +31,9 @@ const LanguageRootLayout = async ({ children, params }: Props) => {
   return (
     <RootDocument lang={language.code}>
       <LanguageShell language={language}>
-        <Protected>{children}</Protected>
+        <LanguageErrorBoundary>
+          <Protected>{children}</Protected>
+        </LanguageErrorBoundary>
       </LanguageShell>
     </RootDocument>
   );

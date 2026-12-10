@@ -16,9 +16,11 @@ export const useSaveQueue = <ServerData>(serverData: ServerData) => {
   const [outdatedData, setOutdatedData] = useState<{ value: ServerData } | null>(null);
   const queue = useRef(Promise.resolve());
   const unsynced = useRef(false);
+  const unsent = useRef(0);
 
   const save = (send: () => Promise<{ ok: boolean }>) => {
     unsynced.current = true;
+    unsent.current += 1;
     setOutdatedData({ value: serverData });
     setPending((count) => count + 1);
     queue.current = queue.current.then(async () => {
@@ -31,15 +33,19 @@ export const useSaveQueue = <ServerData>(serverData: ServerData) => {
         // Network or server failure: the caller shows the error, nothing is silently lost
         setFailed(true);
       } finally {
+        unsent.current -= 1;
         setPending((count) => count - 1);
       }
     });
   };
 
-  /** Refreshes the page (badges included) if something was saved since the last time. */
+  /**
+   * Refreshes the page (badges included) if something was saved since the last time. A save
+   * queued after this call is left to the next one: refreshing now would miss it.
+   */
   const sync = useCallback(() => {
     queue.current = queue.current.then(() => {
-      if (unsynced.current) {
+      if (unsynced.current && unsent.current === 0) {
         unsynced.current = false;
         router.refresh();
       }

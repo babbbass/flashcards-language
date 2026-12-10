@@ -12,7 +12,7 @@ type Props = {
   language: Language;
   /** Pill on a tab (e.g. new cards in the inbox), rendered on the server as it streams in. */
   badges: Partial<Record<TabKey, ReactNode>>;
-  /** Ready-made UI strings (from the server): dictionaries never ship to the browser. */
+  /** Ready-made UI strings, from the server. */
   strings: {
     nav: string;
     comingSoon: string;

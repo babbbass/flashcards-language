@@ -37,7 +37,7 @@ export const useReviewSession = (code: LanguageCode, initialItems: SessionItem[]
     setQueue(([, ...rest]) => (comesBack ? [...rest, comesBack] : rest));
     setStudied((ids) => new Set(ids).add(item.userCardId));
     if (!comesBack) {
-      finishedCards.add();
+      finishedCards.add(code);
     }
   };
 

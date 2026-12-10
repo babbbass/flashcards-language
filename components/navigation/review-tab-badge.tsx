@@ -16,7 +16,11 @@ type Props = {
 
 /** The Review tab's counter, going down as cards are finished. */
 export const ReviewTabBadge = ({ code, count, countedAt }: Props) => {
-  const finished = useSyncExternalStore(finishedCards.subscribe, finishedCards.total, () => 0);
+  const finished = useSyncExternalStore(
+    finishedCards.subscribe,
+    () => finishedCards.total(code),
+    () => 0,
+  );
   const [baseline, setBaseline] = useState({ countedAt, finished });
   if (baseline.countedAt !== countedAt) {
     setBaseline({ countedAt, finished });
