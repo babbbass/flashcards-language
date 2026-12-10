@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { AddCardStatus } from "@/components/add-card/add-card-status";
 import { CardTextField } from "@/components/add-card/card-text-field";
+import { NativeLanguageMark } from "@/components/add-card/native-language-mark";
 import { PartOfSpeechField } from "@/components/add-card/part-of-speech-field";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
@@ -18,6 +19,7 @@ import type { LanguageCode } from "@/lib/languages";
 type Props = {
   code: LanguageCode;
   nativeLanguage: string;
+  nativeLanguageName: string;
   inboxHref: string;
   strings: Dictionary["addCard"]["form"];
 };
@@ -26,12 +28,18 @@ type Props = {
 type FieldLanguage = "target" | "native" | "none";
 
 /** Text fields in display order. The part of speech comes after them. */
-const TEXT_FIELDS: { name: CardTextFieldName; multiline: boolean; language: FieldLanguage }[] = [
+const TEXT_FIELDS: {
+  name: CardTextFieldName;
+  multiline: boolean;
+  language: FieldLanguage;
+  /** A translation: its label carries the flag of the user's language. */
+  isTranslation?: boolean;
+}[] = [
   { name: "term", multiline: false, language: "target" },
-  { name: "translation", multiline: false, language: "native" },
-  { name: "phonetic", multiline: false, language: "none" },
   { name: "example", multiline: true, language: "target" },
-  { name: "exampleTranslation", multiline: true, language: "native" },
+  { name: "phonetic", multiline: false, language: "none" },
+  { name: "translation", multiline: false, language: "native", isTranslation: true },
+  { name: "exampleTranslation", multiline: true, language: "native", isTranslation: true },
   { name: "note", multiline: true, language: "native" },
 ];
 
@@ -42,7 +50,13 @@ const isRequired = (name: CardTextFieldName) =>
  * "Add card" form, one card at a time. After a save the fields empty themselves and the term
  * field takes the focus again, ready for the next card; a refused form keeps what was typed.
  */
-export const AddCardForm = ({ code, nativeLanguage, inboxHref, strings }: Props) => {
+export const AddCardForm = ({
+  code,
+  nativeLanguage,
+  nativeLanguageName,
+  inboxHref,
+  strings,
+}: Props) => {
   const [state, formAction, pending] = useActionState(
     addCard.bind(null, code),
     ADD_CARD_INITIAL_STATE,
@@ -76,6 +90,11 @@ export const AddCardForm = ({ code, nativeLanguage, inboxHref, strings }: Props)
               key={field.name}
               name={field.name}
               label={strings.fields[field.name]}
+              labelMark={
+                field.isTranslation && (
+                  <NativeLanguageMark nativeLanguage={nativeLanguage} name={nativeLanguageName} />
+                )
+              }
               optionalLabel={isRequired(field.name) ? null : strings.optional}
               multiline={field.multiline}
               lang={fieldLanguages[field.language]}

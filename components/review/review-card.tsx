@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ActionBar } from "@/components/action-bar";
-import { CardDetails } from "@/components/cards/card-details";
-import { CardTerm } from "@/components/cards/card-term";
-import { CardTranslation } from "@/components/cards/card-translation";
+import { CardNote } from "@/components/cards/card-note";
+import { CardTermSide } from "@/components/cards/card-term-side";
+import { CardTranslationSide } from "@/components/cards/card-translation-side";
 import { FlashCard } from "@/components/cards/flash-card";
 import { Kbd } from "@/components/kbd";
 import { RatingButtons } from "@/components/review/rating-buttons";
@@ -59,11 +59,10 @@ export const ReviewCard = ({
       : { " ": () => setRevealed(true) },
   );
 
-  const term = <CardTerm card={card} code={code} />;
-  const translation = (
-    <CardTranslation translation={card.translation} nativeLanguage={nativeLanguage} />
-  );
-  const [prompt, response] = direction === "FORWARD" ? [term, translation] : [translation, term];
+  const termSide = <CardTermSide card={card} code={code} />;
+  const translationSide = <CardTranslationSide card={card} nativeLanguage={nativeLanguage} />;
+  const [prompt, response] =
+    direction === "FORWARD" ? [termSide, translationSide] : [translationSide, termSide];
 
   return (
     <>
@@ -77,7 +76,7 @@ export const ReviewCard = ({
           >
             <hr className="border-ink w-full border-t-2 border-dashed" />
             {response}
-            <CardDetails card={card} code={code} nativeLanguage={nativeLanguage} labels={strings} />
+            <CardNote note={card.note} label={strings.note} />
           </div>
         )}
       </FlashCard>

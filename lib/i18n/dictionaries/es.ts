@@ -194,7 +194,6 @@ export const es: Dictionary = {
       reveal: "Mostrar respuesta",
       rate: "¿La recordabas bien?",
       grades: { AGAIN: "Otra vez", HARD: "Difícil", GOOD: "Bien", EASY: "Fácil" },
-      example: "Ejemplo",
       note: "Nota",
       spaceKey: "Espacio",
       saveError: "No se ha podido guardar una respuesta. Recarga la página para continuar.",
