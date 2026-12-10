@@ -7,6 +7,7 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { UiLocale } from "@/lib/i18n/ui-locales";
 import { INBOX_PAGE_SIZE, type InboxView } from "@/lib/inbox/views";
 import type { LanguageCode } from "@/lib/languages";
+import { paginate } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 
 type Filters = {
@@ -69,9 +70,8 @@ export const getInbox = async (
   const activeDeck = decks.find(({ slug }) => slug === deck);
   const counts = { new: newCount, skipped: skippedCount };
   const total = activeDeck ? activeDeck.count : counts[view];
-  const pageCount = Math.max(1, Math.ceil(total / INBOX_PAGE_SIZE));
   // Sorting the last cards of the last page must not leave the user on an empty page
-  const currentPage = Math.min(page, pageCount);
+  const { skip, ...pagination } = paginate(page, total, INBOX_PAGE_SIZE);
 
   const cardRows = await prisma.card.findMany({
     where: { ...inView, ...(activeDeck && { deckId: activeDeck.id }) },
@@ -85,7 +85,7 @@ export const getInbox = async (
     // Deck by deck, in the order the cards were added (= the order of the deck file).
     // Cards imported in the same millisecond tie on createdAt: the id keeps pages stable.
     orderBy: [{ deck: { name: "asc" } }, { createdAt: "asc" }, { id: "asc" }],
-    skip: (currentPage - 1) * INBOX_PAGE_SIZE,
+    skip,
     take: INBOX_PAGE_SIZE,
   });
 
@@ -99,7 +99,7 @@ export const getInbox = async (
     decks: decks.map(({ id: _id, ...deck }) => deck),
     activeDeck: activeDeck?.slug,
     counts,
-    pagination: { page: currentPage, pageCount },
+    pagination,
     nativeLanguage: user.nativeLanguage,
   };
 };

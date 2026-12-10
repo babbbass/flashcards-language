@@ -13,7 +13,8 @@ type Props = {
 
 /**
  * One deck of the Decks tab: header (name, size), progress, and a shortcut to sort its new
- * cards in the Inbox. The heading names the card for assistive technologies.
+ * cards in the Inbox. A click anywhere else opens the deck. The heading names the card for
+ * assistive technologies.
  */
 export const DeckCard = ({ code, uiLocale, deck }: Props) => {
   const titleId = `deck-${deck.id}`;
@@ -21,7 +22,7 @@ export const DeckCard = ({ code, uiLocale, deck }: Props) => {
   return (
     <article
       aria-labelledby={titleId}
-      className="border-ink bg-card shadow-brutal flex flex-col gap-4 rounded-2xl border-3 p-5"
+      className="border-ink bg-card shadow-brutal hover:bg-muted relative flex flex-col gap-4 rounded-2xl border-3 p-5"
     >
       <DeckCardHeader code={code} uiLocale={uiLocale} deck={deck} titleId={titleId} />
       <DeckProgress uiLocale={uiLocale} progress={deck.progress} total={deck.total} />

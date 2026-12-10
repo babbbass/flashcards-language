@@ -1,22 +1,19 @@
 import { InboxDeckFilter } from "@/components/inbox/inbox-deck-filter";
 import { InboxList } from "@/components/inbox/inbox-list";
-import { InboxPagination } from "@/components/inbox/inbox-pagination";
 import { InboxViews } from "@/components/inbox/inbox-views";
+import Pagination from "@/components/pagination";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { UiLocale } from "@/lib/i18n/ui-locales";
 import { getInbox } from "@/lib/inbox/queries";
-import { INBOX_PARAMS, isInboxView, parsePage } from "@/lib/inbox/views";
+import { INBOX_PARAMS, inboxHref, isInboxView } from "@/lib/inbox/views";
 import type { Language } from "@/lib/languages";
+import { firstValue, parsePage } from "@/lib/pagination";
 
 type Props = {
   language: Language;
   uiLocale: UiLocale;
   searchParams: PageProps<"/[uiLocale]/[lang]/inbox">["searchParams"];
 };
-
-/** Reads a single-valued query param: `?deck=a&deck=b` keeps the first one. */
-const firstValue = (value: string | string[] | undefined) =>
-  Array.isArray(value) ? value[0] : value;
 
 /** Data part of the Inbox: list switch, deck filter, then one page of cards to sort. */
 export const InboxContent = async ({ language, uiLocale, searchParams }: Props) => {
@@ -59,12 +56,12 @@ export const InboxContent = async ({ language, uiLocale, searchParams }: Props) 
             nativeLanguage={inbox.nativeLanguage}
             strings={inboxStrings.list}
           />
-          <InboxPagination
-            code={language.code}
+          <Pagination
             uiLocale={uiLocale}
-            view={view}
-            deck={inbox.activeDeck}
-            pagination={inbox.pagination}
+            {...inbox.pagination}
+            hrefOf={(target) =>
+              inboxHref(language.code, { view, deck: inbox.activeDeck, page: target })
+            }
           />
         </>
       )}

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { deckContentLang, deckDisplayName } from "@/lib/decks/personal";
+import DeckTitleLink from "@/components/decks/deck-title-link";
+import { deckContentLang } from "@/lib/decks/personal";
 import { getDeckTotals } from "@/lib/decks/queries";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { UiLocale } from "@/lib/i18n/ui-locales";
@@ -11,7 +12,7 @@ type Props = {
   uiLocale: UiLocale;
 };
 
-/** Decks of the language with their size; the details live in the Decks tab. */
+/** Decks of the language with their size; each opens its page. */
 export const DeckList = async ({ code, uiLocale }: Props) => {
   const decks = await getDeckTotals(code);
   const dictionary = getDictionary(uiLocale);
@@ -38,10 +39,15 @@ export const DeckList = async ({ code, uiLocale }: Props) => {
           {decks.map((deck) => (
             <li
               key={deck.id}
-              className="border-ink bg-card shadow-brutal-sm flex flex-col gap-1 rounded-xl border-2 p-4"
+              className="border-ink bg-card shadow-brutal-sm hover:bg-muted relative flex flex-col gap-1 rounded-xl border-2 p-4"
             >
-              <span lang={deckContentLang(deck, code)} className="font-heading text-lg">
-                {deckDisplayName(deck, dictionary.decks.personal)}
+              <span className="font-heading text-lg">
+                <DeckTitleLink
+                  code={code}
+                  uiLocale={uiLocale}
+                  deck={deck}
+                  className="after:rounded-xl"
+                />
               </span>
               {deck.description && (
                 <span lang={deckContentLang(deck, code)} className="text-muted-foreground text-sm">

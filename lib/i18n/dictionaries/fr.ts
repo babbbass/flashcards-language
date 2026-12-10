@@ -70,6 +70,7 @@ export const fr: Dictionary = {
   decks: {
     title: "Paquets",
     empty: "Aucun paquet dans cette langue pour l’instant.",
+    emptyDeck: "Aucune carte dans ce paquet pour l’instant.",
     personal: "Mes cartes",
     cards: (count) => `${count} ${plural(count, { one: "carte", other: "cartes" })}`,
     progress: {
@@ -150,6 +151,12 @@ export const fr: Dictionary = {
     },
     account: { title: "Compte", signOut: "Se déconnecter" },
   },
+  pagination: {
+    label: "Pages",
+    previous: "Précédent",
+    next: "Suivant",
+    page: (page, pageCount) => `Page ${page} sur ${pageCount}`,
+  },
   inbox: {
     title: "À trier",
     views: {
@@ -165,12 +172,6 @@ export const fr: Dictionary = {
     decks: {
       label: "Filtrer par paquet",
       all: "Tous les paquets",
-    },
-    pagination: {
-      label: "Pages",
-      previous: "Précédent",
-      next: "Suivant",
-      page: (page, pageCount) => `Page ${page} sur ${pageCount}`,
     },
     empty: {
       new: "Aucune nouvelle carte : tout est trié.",

@@ -6,7 +6,7 @@ export type DeckStatus = (typeof DECK_STATUSES)[number];
 export type DeckProgressCounts = Record<DeckStatus, number>;
 
 /** One color per status, from the language's flag palette. */
-const DECK_STATUS_COLORS: Record<DeckStatus, string> = {
+export const DECK_STATUS_COLORS: Record<DeckStatus, string> = {
   learning: "bg-primary",
   new: "bg-accent",
   skipped: "bg-muted",
