@@ -73,6 +73,12 @@ export const es: Dictionary = {
     emptyDeck: "Todavía no hay tarjetas en este mazo.",
     personal: "Mis tarjetas",
     cards: (count) => `${count} ${plural(count, { one: "tarjeta", other: "tarjetas" })}`,
+    // Status of a single card (the progress legend below counts several)
+    cardStatus: {
+      learning: "Aprendiendo",
+      new: "Nueva",
+      skipped: "Descartada",
+    },
     progress: {
       label: "Tu progreso",
       learning: "Aprendiendo",

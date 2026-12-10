@@ -20,7 +20,7 @@ export const InboxDecisions = ({ view, count, pending, labels, onDecide }: Props
       size="lg"
       variant={index === 0 ? "default" : "outline"}
       className={cn(index === 0 && "flex-1")}
-      disabled={pending || count === 0}
+      disabled={pending}
       onClick={() => onDecide(move)}
     >
       {labels[move.decision]} ({count})

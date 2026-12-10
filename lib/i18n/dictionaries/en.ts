@@ -75,6 +75,12 @@ export const en = {
     emptyDeck: "No card in this deck yet.",
     personal: "My cards",
     cards: (count: number) => `${count} ${plural(count, { one: "card", other: "cards" })}`,
+    // Status of a single card (the progress legend below counts several)
+    cardStatus: {
+      learning: "Learning",
+      new: "New",
+      skipped: "Skipped",
+    },
     progress: {
       label: "Your progress",
       learning: "Learning",

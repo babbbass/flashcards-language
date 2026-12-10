@@ -43,7 +43,7 @@ const DeckCardsContent = async ({ code, uiLocale, searchParams }: Props) => {
               card={card}
               code={code}
               nativeLanguage={deck.nativeLanguage}
-              statusLabel={decksStrings.progress[card.status]}
+              statusLabel={decksStrings.cardStatus[card.status]}
             />
           ))}
         </ul>

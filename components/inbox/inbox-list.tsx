@@ -29,7 +29,8 @@ type Props = {
 
 /**
  * Cards of one Inbox list, unticked by default: the user ticks what to learn now,
- * and the rest simply stays. The decision buttons act on the ticked cards only.
+ * and the rest simply stays. The decision buttons act on the ticked cards only, and
+ * show up once one is ticked.
  */
 export const InboxList = ({
   code,
@@ -43,6 +44,7 @@ export const InboxList = ({
   const selection = useSelection(cards.map(({ id }) => id));
   const { pending, feedback, run } = useActionFeedback(strings.error);
   const plural = pluralize(uiLocale);
+  const hasSelection = selection.selected.length > 0;
 
   const decide = (move: InboxMove) =>
     run(async () => {
@@ -81,14 +83,16 @@ export const InboxList = ({
         ))}
       </ul>
 
-      <ActionBar feedback={feedback}>
-        <InboxDecisions
-          view={view}
-          count={selection.selected.length}
-          pending={pending}
-          labels={strings.decisions}
-          onDecide={decide}
-        />
+      <ActionBar feedback={feedback} idle={!hasSelection && !feedback}>
+        {hasSelection && (
+          <InboxDecisions
+            view={view}
+            count={selection.selected.length}
+            pending={pending}
+            labels={strings.decisions}
+            onDecide={decide}
+          />
+        )}
       </ActionBar>
     </div>
   );
