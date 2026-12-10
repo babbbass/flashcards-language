@@ -7,8 +7,9 @@ import { reviewSettingsSchema } from "@/lib/profile/settings-schema";
 import type { ReviewSettingsState } from "@/lib/profile/settings-state";
 
 /**
- * Saves the review settings of the signed-in user: card direction (Review reads it on the
- * next session; schedules are shared by both directions) and time zone (streak days).
+ * Saves the settings of the signed-in user: interface language (the page reloads in it, see
+ * `UiLocaleSync`), card direction (Review reads it on the next session; schedules are shared
+ * by both directions) and time zone (streak days).
  */
 export const saveReviewSettings = async (
   _previousState: ReviewSettingsState,
@@ -16,6 +17,7 @@ export const saveReviewSettings = async (
 ): Promise<ReviewSettingsState> => {
   const user = await requireUser();
   const parsed = reviewSettingsSchema.safeParse({
+    uiLanguage: formData.get("uiLanguage"),
     reviewDirection: formData.get("reviewDirection"),
     timezone: formData.get("timezone"),
   });

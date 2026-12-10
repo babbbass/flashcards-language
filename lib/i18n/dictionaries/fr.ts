@@ -110,8 +110,12 @@ export const fr: Dictionary = {
   },
   profile: {
     title: "Profil",
-    settings: "Réglages de révision",
+    settings: "Réglages",
     form: {
+      uiLanguage: {
+        label: "Langue de l’interface",
+        hint: "Menus, boutons et messages. Tes cartes ne changent pas.",
+      },
       direction: {
         legend: "Sens des cartes",
         hint: "Change quand tu veux : tes cartes gardent leur progression.",

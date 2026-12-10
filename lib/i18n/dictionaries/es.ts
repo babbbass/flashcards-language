@@ -110,8 +110,12 @@ export const es: Dictionary = {
   },
   profile: {
     title: "Perfil",
-    settings: "Ajustes de repaso",
+    settings: "Ajustes",
     form: {
+      uiLanguage: {
+        label: "Idioma de la interfaz",
+        hint: "Menús, botones y mensajes. Tus tarjetas no cambian.",
+      },
       direction: {
         legend: "Sentido de las tarjetas",
         hint: "Cámbialo cuando quieras: tus tarjetas conservan su progreso.",

@@ -3,10 +3,11 @@ import { ProfileSection } from "@/components/profile/profile-section";
 import { ReviewSettingsForm } from "@/components/profile/review-settings-form";
 import { requireUser } from "@/lib/auth/current-user";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
-import type { UiLocale } from "@/lib/i18n/ui-locales";
+import { resolveUiLocale, type UiLocale } from "@/lib/i18n/ui-locales";
 import type { Language } from "@/lib/languages";
 import { directionOptions } from "@/lib/profile/direction-options";
 import { timeZoneOptions } from "@/lib/profile/time-zones";
+import { uiLanguageOptions } from "@/lib/profile/ui-language-options";
 
 type Props = {
   language: Language;
@@ -23,8 +24,11 @@ export const ProfileContent = async ({ language, uiLocale }: Props) => {
 
   return (
     <>
-      <ProfileSection id="review-settings" title={profileStrings.settings}>
+      <ProfileSection id="settings" title={profileStrings.settings}>
         <ReviewSettingsForm
+          uiLanguages={uiLanguageOptions()}
+          // Not recorded yet on the very first visit: the page's language is about to be
+          savedUiLanguage={resolveUiLocale(user.uiLanguage ?? uiLocale, uiLocale)}
           directions={directionOptions(language.code, user.nativeLanguage, uiLocale)}
           savedDirection={user.reviewDirection}
           savedTimeZone={user.timezone}

@@ -124,6 +124,7 @@ model User {
   nativeLanguage   String    @default("fr")
   timezone         String    @default("Europe/Paris") // used to compute "today" for streaks
   lastLanguageCode String? // reopen the app on this language
+  uiLanguage       String? // interface language; null until the first language is opened
   reviewDirection  Direction @default(FORWARD) // switchable anytime; cards keep their progress
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
