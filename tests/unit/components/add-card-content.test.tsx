@@ -13,8 +13,8 @@ describe("AddCardContent", () => {
   it("asks for everything in the studied language first, then the translations", async () => {
     render(await AddCardContent({ language: english }));
 
-    const labels = screen.getAllByRole("textbox").map((field) => field.getAttribute("name"));
-    expect(labels).toEqual([
+    const fieldNames = screen.getAllByRole("textbox").map((field) => field.getAttribute("name"));
+    expect(fieldNames).toEqual([
       "term",
       "example",
       "phonetic",

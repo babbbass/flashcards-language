@@ -10,8 +10,8 @@ type Props = {
 };
 
 /**
- * Data part of the "Add card" page: the form gets ready-made strings (dictionaries never
- * ship to the browser) and the user's native language, which the translation fields declare.
+ * Data part of the "Add card" page: the form gets ready-made strings and the user's native
+ * language, which the translation fields declare.
  */
 export const AddCardContent = async ({ language }: Props) => {
   const { nativeLanguage } = await requireUser();
