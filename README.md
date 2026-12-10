@@ -43,6 +43,10 @@ pnpm dev                   # http://localhost:3000
 
 With the [Turso CLI](https://docs.turso.tech/cli/introduction):
 
+Create it close to where the server runs (`turso db locations` lists the codes), and put the
+Vercel functions next to it (Project Settings → Functions → Function Region). Queries are sent
+one at a time, so the distance between the two is paid on every one of them.
+
 ```bash
 turso db create flashcards
 turso db show flashcards --url      # → DATABASE_URL (libsql://…)

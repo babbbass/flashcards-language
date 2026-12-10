@@ -19,8 +19,8 @@ type Props = {
   nativeLanguage: string;
   direction: Direction;
   /**
-   * The server's current queue. Read once to start; every answer refreshes the page, so when
-   * the session ends it already holds what became due meanwhile ("Keep going").
+   * The server's current queue. Read once to start; the page is refreshed when the session
+   * ends, and it then holds what became due meanwhile ("Keep going").
    */
   items: SessionItem[];
   inboxHref: string;
@@ -44,9 +44,9 @@ export const ReviewSession = ({
   // One instant for the intervals and their labels ("10 min" from the same now)
   const now = new Date();
 
-  // Loading more waits for the last answers to be saved, so the server's queue is up to date
+  // Loading more waits for the refreshed queue, otherwise it would replay answered cards
   const more =
-    !session.saving && items.length > 0
+    session.upToDate && items.length > 0
       ? { count: items.length, label: strings.done.more, onClick: () => session.restart(items) }
       : null;
 
