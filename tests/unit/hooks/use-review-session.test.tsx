@@ -3,7 +3,7 @@ import { type ReactNode, Suspense } from "react";
 import { useReviewSession } from "@/hooks/use-review-session";
 import { answerCard } from "@/lib/review/actions";
 import { finishedCards } from "@/lib/review/finished-cards";
-import { dueItem } from "@/tests/helpers/session-items";
+import { dueItem, newItem } from "@/tests/helpers/session-items";
 
 const mockRefresh = jest.fn();
 jest.mock("next/navigation", () => {
@@ -22,8 +22,7 @@ type Props = {
 const SuspenseWrapper = ({ children }: Props) => <Suspense fallback={null}>{children}</Suspense>;
 
 /** The hook suspends while the scheduler loads, hence the async `act`. */
-const renderSession = async () => {
-  const initialItems = [dueItem("a"), dueItem("b")];
+const renderSession = async (initialItems = [dueItem("a"), dueItem("b")]) => {
   return act(async () =>
     renderHook(({ items }) => useReviewSession("en", items), {
       initialProps: { items: initialItems },
@@ -52,13 +51,32 @@ describe("useReviewSession", () => {
     const { result } = await renderSession();
     const before = finishedCards.total();
 
-    // "Again": back in a minute, so it stays in the queue
     await act(async () => result.current.answer("AGAIN"));
     expect(finishedCards.total()).toBe(before);
 
     await act(async () => result.current.answer("EASY"));
     expect(finishedCards.total()).toBe(before + 1);
   });
+
+  it('keeps a card answered "Again" at the end of the queue', async () => {
+    const { result } = await renderSession();
+
+    await act(async () => result.current.answer("AGAIN"));
+    await act(async () => result.current.answer("EASY"));
+
+    expect(result.current.current?.userCardId).toBe("a");
+  });
+
+  it.each(["HARD", "GOOD", "EASY"] as const)(
+    "sends a new card answered %s out of the session",
+    async (grade) => {
+      const { result } = await renderSession([newItem("a")]);
+
+      await act(async () => result.current.answer(grade));
+
+      expect(result.current.current).toBeUndefined();
+    },
+  );
 
   it("refreshes once when the session ends", async () => {
     const { result } = await renderSession();

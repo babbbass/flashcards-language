@@ -25,3 +25,20 @@ export const dueItem = (userCardId: string): SessionItem => ({
     lastReview: new Date("2026-01-05T00:00:00Z"),
   },
 });
+
+/** A card just discovered, waiting for its first answer. */
+export const newItem = (userCardId: string): SessionItem => ({
+  ...dueItem(userCardId),
+  kind: "review",
+  schedule: {
+    due: new Date("2026-01-10T00:00:00Z"),
+    stability: 0,
+    difficulty: 0,
+    scheduledDays: 0,
+    learningSteps: 0,
+    reps: 0,
+    lapses: 0,
+    state: "NEW",
+    lastReview: null,
+  },
+});

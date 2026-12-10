@@ -4,12 +4,13 @@ import type { LanguageCode } from "@/lib/languages";
 import { answerCard, discoverCard } from "@/lib/review/actions";
 import { finishedCards } from "@/lib/review/finished-cards";
 import type { SessionItem } from "@/lib/review/queries";
-import { type Grade, LEARN_AHEAD_MS, loadScheduler } from "@/lib/review/scheduler";
+import { type Grade, loadScheduler, staysInSession } from "@/lib/review/scheduler";
 
 /**
  * A review session in the browser: the queue moves on at once (optimistic), the same FSRS code
- * as the server decides whether a card comes back in this session, and the answers are saved
- * one after the other in the background (in order: a card's discovery before its first answer).
+ * as the server computes the new schedule of a card answered "Again" (it stays in the session),
+ * and the answers are saved one after the other in the background (in order: a card's discovery
+ * before its first answer).
  * The server re-renders only when the session ends or the user leaves it.
  */
 export const useReviewSession = (code: LanguageCode, initialItems: SessionItem[]) => {
@@ -31,7 +32,7 @@ export const useReviewSession = (code: LanguageCode, initialItems: SessionItem[]
   // Leaving mid-session (unmount, or the tab hidden by Next): the badges must follow too
   useEffect(() => sync, [sync]);
 
-  /** Drops the current card, and puts it back at the end of the queue when it returns soon. */
+  /** Drops the current card, and puts it back at the end of the queue when it has to return. */
   const moveOn = (item: SessionItem, comesBack: SessionItem | null) => {
     setQueue(([, ...rest]) => (comesBack ? [...rest, comesBack] : rest));
     setStudied((ids) => new Set(ids).add(item.userCardId));
@@ -59,11 +60,9 @@ export const useReviewSession = (code: LanguageCode, initialItems: SessionItem[]
     if (current?.kind !== "review") {
       return;
     }
-    const now = new Date();
     const { userCardId, schedule: answered } = current;
-    const { schedule } = scheduler.review(userCardId, answered, grade, now);
-    const soon = schedule.due.getTime() - now.getTime() <= LEARN_AHEAD_MS;
-    moveOn(current, soon ? { ...current, schedule } : null);
+    const { schedule } = scheduler.review(userCardId, answered, grade, new Date());
+    moveOn(current, staysInSession(grade) ? { ...current, schedule } : null);
     save(() => answerCard({ code, userCardId, grade, reps: answered.reps }));
   };
 
