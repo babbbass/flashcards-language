@@ -2,8 +2,9 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth/current-user";
 import { inboxCards, skippedCards } from "@/lib/cards/visibility";
-import { deckDisplayName, deckUrlSlug } from "@/lib/decks/personal";
+import { deckContentLang, deckDisplayName, deckUrlSlug } from "@/lib/decks/personal";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { UiLocale } from "@/lib/i18n/ui-locales";
 import { INBOX_PAGE_SIZE, type InboxView } from "@/lib/inbox/views";
 import type { LanguageCode } from "@/lib/languages";
 import { prisma } from "@/lib/prisma";
@@ -25,12 +26,21 @@ const VIEW_FILTERS: Record<
  * Everything the Inbox screen shows for one language: one page of the current list
  * (optionally one deck), the decks that have cards in that list, and the size of both lists.
  */
-export const getInbox = async (code: LanguageCode, { view, deck, page }: Filters) => {
+export const getInbox = async (
+  code: LanguageCode,
+  uiLocale: UiLocale,
+  { view, deck, page }: Filters,
+) => {
   const user = await requireUser();
-  const personalDeckName = getDictionary(code).decks.personal;
+  const personalDeckName = getDictionary(uiLocale).decks.personal;
   // The personal deck is named by the dictionary, whatever name is stored (see lib/decks/personal)
-  const displayName = (deck: { name: string; ownerId: string | null }) =>
-    deckDisplayName({ name: deck.name, isPersonal: deck.ownerId !== null }, personalDeckName);
+  const displayDeck = ({ name, ownerId }: { name: string; ownerId: string | null }) => {
+    const isPersonal = ownerId !== null;
+    return {
+      name: deckDisplayName({ name, isPersonal }, personalDeckName),
+      lang: deckContentLang({ isPersonal }, code),
+    };
+  };
   const inView = VIEW_FILTERS[view](user.id, code);
 
   const [deckRows, newCount, skippedCount] = await Promise.all([
@@ -53,7 +63,7 @@ export const getInbox = async (code: LanguageCode, { view, deck, page }: Filters
   const decks = deckRows.map(({ id, slug, ownerId, name, _count }) => ({
     id,
     slug: deckUrlSlug({ slug, ownerId }),
-    name: displayName({ name, ownerId }),
+    ...displayDeck({ name, ownerId }),
     count: _count.cards,
   }));
   const activeDeck = decks.find(({ slug }) => slug === deck);
@@ -81,12 +91,12 @@ export const getInbox = async (code: LanguageCode, { view, deck, page }: Filters
 
   const cards = cardRows.map(({ deck: cardDeck, ...card }) => ({
     ...card,
-    deck: { name: displayName(cardDeck) },
+    deck: displayDeck(cardDeck),
   }));
 
   return {
     cards,
-    decks: decks.map(({ slug, name, count }) => ({ slug, name, count })),
+    decks: decks.map(({ id: _id, ...deck }) => deck),
     activeDeck: activeDeck?.slug,
     counts,
     pagination: { page: currentPage, pageCount },

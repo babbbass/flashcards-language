@@ -8,6 +8,7 @@ import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { useSelection } from "@/hooks/use-selection";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { pluralize } from "@/lib/i18n/plural";
+import type { UiLocale } from "@/lib/i18n/ui-locales";
 import { sortInboxCards } from "@/lib/inbox/actions";
 import type { InboxCard } from "@/lib/inbox/queries";
 import type { InboxMove, InboxView } from "@/lib/inbox/views";
@@ -15,6 +16,7 @@ import type { LanguageCode } from "@/lib/languages";
 
 type Props = {
   code: LanguageCode;
+  uiLocale: UiLocale;
   view: InboxView;
   cards: InboxCard[];
   /** Deck name on each row, when the list mixes several decks. */
@@ -29,10 +31,18 @@ type Props = {
  * Cards of one Inbox list, unticked by default: the user ticks what to learn now,
  * and the rest simply stays. The decision buttons act on the ticked cards only.
  */
-export const InboxList = ({ code, view, cards, showDeck, nativeLanguage, strings }: Props) => {
+export const InboxList = ({
+  code,
+  uiLocale,
+  view,
+  cards,
+  showDeck,
+  nativeLanguage,
+  strings,
+}: Props) => {
   const selection = useSelection(cards.map(({ id }) => id));
   const { pending, feedback, run } = useActionFeedback(strings.error);
-  const plural = pluralize(code);
+  const plural = pluralize(uiLocale);
 
   const decide = (move: InboxMove) =>
     run(async () => {

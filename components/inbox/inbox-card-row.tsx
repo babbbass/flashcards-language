@@ -35,7 +35,10 @@ export const InboxCardRow = ({
           translationId={ids.description}
         />
         {showDeck && (
-          <span className="text-muted-foreground hidden shrink-0 text-xs font-bold uppercase sm:block">
+          <span
+            lang={card.deck.lang}
+            className="text-muted-foreground hidden shrink-0 text-xs font-bold uppercase sm:block"
+          >
             {card.deck.name}
           </span>
         )}
