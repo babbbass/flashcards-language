@@ -15,7 +15,9 @@ export const StatsTabBadge = async ({ code, stat }: Props) => {
   const count = stats[stat];
 
   if (stat === "toReview") {
-    return <ReviewTabBadge code={code} count={count} countedAt={stats.countedAt} />;
+    return (
+      <ReviewTabBadge code={code} serverWaitingCount={count} serverCountedAt={stats.countedAt} />
+    );
   }
   return count > 0 ? <TabBadge count={count} label={getDictionary(code).nav.items(count)} /> : null;
 };
