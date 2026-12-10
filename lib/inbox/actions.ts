@@ -4,7 +4,8 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import type { Prisma } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth/current-user";
-import { inboxCards, visibleCards } from "@/lib/cards/visibility";
+import { visibleCards } from "@/lib/cards/visibility";
+import { sortNewCards } from "@/lib/inbox/sort-new-cards";
 import { INBOX_MOVES, INBOX_PAGE_SIZE } from "@/lib/inbox/views";
 import { languageCodeSchema } from "@/lib/language-schema";
 import { prisma } from "@/lib/prisma";
@@ -20,23 +21,6 @@ const inputSchema = z.object({
 
 export type SortInboxInput = z.input<typeof inputSchema>;
 type Input = z.output<typeof inputSchema>;
-
-/**
- * New cards: one `UserCard` row records the decision. LEARNING starts with
- * `discoveredAt` null: the card is shown in full once (discovery) before its first review.
- * Only cards the user can see and has not decided on yet are written, whatever ids were sent.
- */
-const sortNewCards = async (userId: string, { code, cardIds, move }: Input) => {
-  const cards = await prisma.card.findMany({
-    where: { id: { in: cardIds }, ...inboxCards(userId, code) },
-    select: { id: true },
-  });
-  const status = move.decision === "learn" ? "LEARNING" : "SKIPPED";
-  const { count } = await prisma.userCard.createMany({
-    data: cards.map(({ id }) => ({ userId, cardId: id, status })),
-  });
-  return count;
-};
 
 /** Skipped cards: learn them after all, or delete the decision to put them back in the Inbox. */
 const sortSkippedCards = async (userId: string, { code, cardIds, move }: Input) => {
@@ -67,9 +51,10 @@ export const sortInboxCards = async (input: SortInboxInput): Promise<SortResult>
   }
 
   const user = await requireUser();
+  const { code, cardIds, move } = parsed.data;
   const count =
-    parsed.data.move.view === "new"
-      ? await sortNewCards(user.id, parsed.data)
+    move.view === "new"
+      ? await sortNewCards(user.id, { code, cardIds, decision: move.decision })
       : await sortSkippedCards(user.id, parsed.data);
 
   refresh();
