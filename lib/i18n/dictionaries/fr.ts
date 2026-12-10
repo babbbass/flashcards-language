@@ -25,6 +25,17 @@ export const fr: Dictionary = {
   language: {
     change: (name) => `${name} : changer de langue`,
   },
+  // Plain data (no functions): sent to the install pop-up in the browser
+  install: {
+    title: "Installe l’application",
+    text: "Ouvre tes cartes depuis l’écran d’accueil, en plein écran.",
+    confirm: "Installer",
+    later: "Plus tard",
+    iosSteps: {
+      share: "Touche le bouton Partager du navigateur.",
+      add: "Choisis « Sur l’écran d’accueil ».",
+    },
+  },
   home: {
     title: (name) => `${name} : accueil`,
     streak: {

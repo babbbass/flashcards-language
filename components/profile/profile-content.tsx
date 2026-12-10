@@ -1,4 +1,5 @@
 import { AccountSettings } from "@/components/profile/account-settings";
+import InstallSection from "@/components/profile/install-section";
 import { ProfileSection } from "@/components/profile/profile-section";
 import { ReviewSettingsForm } from "@/components/profile/review-settings-form";
 import { requireUser } from "@/lib/auth/current-user";
@@ -20,7 +21,8 @@ type Props = {
  */
 export const ProfileContent = async ({ language, uiLocale }: Props) => {
   const user = await requireUser();
-  const profileStrings = getDictionary(uiLocale).profile;
+  const dictionary = getDictionary(uiLocale);
+  const profileStrings = dictionary.profile;
 
   return (
     <>
@@ -36,6 +38,7 @@ export const ProfileContent = async ({ language, uiLocale }: Props) => {
           strings={profileStrings.form}
         />
       </ProfileSection>
+      <InstallSection strings={dictionary.install} />
       <ProfileSection id="account" title={profileStrings.account.title}>
         <AccountSettings signOutLabel={profileStrings.account.signOut} />
       </ProfileSection>

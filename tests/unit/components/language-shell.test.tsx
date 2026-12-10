@@ -4,6 +4,8 @@ import { LANGUAGES } from "@/lib/languages";
 
 let mockSegments: string[] = [];
 jest.mock("next/navigation", () => ({ useSelectedLayoutSegments: () => mockSegments }));
+// Reads the browser, tested on its own
+jest.mock("@/components/pwa/install-popup", () => ({ __esModule: true, default: () => null }));
 // Header = Clerk's user button, irrelevant here
 jest.mock("@/components/language-header", () => ({ LanguageHeader: () => null }));
 // Both read the database: here they never answer

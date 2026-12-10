@@ -27,6 +27,17 @@ export const en = {
   language: {
     change: (name: string) => `${name}: change language`,
   },
+  // Plain data (no functions): sent to the install pop-up in the browser
+  install: {
+    title: "Install the app",
+    text: "Open your cards from the home screen, full screen.",
+    confirm: "Install",
+    later: "Later",
+    iosSteps: {
+      share: "Tap the Share button of your browser.",
+      add: "Choose “Add to Home Screen”.",
+    },
+  },
   home: {
     title: (name: string) => `${name} home`,
     streak: {
