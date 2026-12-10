@@ -1,19 +1,19 @@
 import { Flame } from "lucide-react";
 import { weekdayLabel } from "@/lib/dates";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
-import type { Language } from "@/lib/languages";
+import type { UiLocale } from "@/lib/i18n/ui-locales";
 import type { LanguageStats } from "@/lib/stats/language-stats";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  language: Language;
+  uiLocale: UiLocale;
   streak: LanguageStats["streak"];
   week: LanguageStats["week"];
 };
 
 /** Current streak and the seven days of this week (filled = at least one review that day). */
-export const StreakWeek = ({ language, streak, week }: Props) => {
-  const t = getDictionary(language.code).home.streak;
+export const StreakWeek = ({ uiLocale, streak, week }: Props) => {
+  const streakStrings = getDictionary(uiLocale).home.streak;
 
   return (
     <section aria-labelledby="streak-title" className="flex flex-col gap-3">
@@ -21,7 +21,8 @@ export const StreakWeek = ({ language, streak, week }: Props) => {
         <Flame aria-hidden="true" className="text-accent size-8" />
         <span className="text-4xl">{streak}</span>
         <span className="font-sans text-lg font-bold">
-          {t.days(streak)} <span className="text-muted-foreground">{t.label}</span>
+          {streakStrings.days(streak)}{" "}
+          <span className="text-muted-foreground">{streakStrings.label}</span>
         </span>
       </h2>
       <ol className="grid grid-cols-7 gap-2">
@@ -37,11 +38,15 @@ export const StreakWeek = ({ language, streak, week }: Props) => {
               )}
             />
             <span className={cn("text-xs", isToday ? "font-bold" : "text-muted-foreground")}>
-              {weekdayLabel(day, language.ttsLocale)}
+              {weekdayLabel(day, uiLocale)}
             </span>
             <span className="sr-only">
-              {isToday ? `${t.today}, ` : ""}
-              {reviewed ? t.reviewed : isFuture ? t.upcoming : t.missed}
+              {isToday ? `${streakStrings.today}, ` : ""}
+              {reviewed
+                ? streakStrings.reviewed
+                : isFuture
+                  ? streakStrings.upcoming
+                  : streakStrings.missed}
             </span>
           </li>
         ))}

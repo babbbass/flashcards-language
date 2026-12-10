@@ -2,7 +2,7 @@ import { Protected } from "@/components/auth/protected";
 import { LanguageErrorBoundary } from "@/components/language-error-boundary";
 import { LanguageShell } from "@/components/language-shell";
 import { RootDocument, siteMetadata, siteViewport } from "@/components/root-document";
-import { isUiLocale } from "@/lib/i18n/ui-locales";
+import { resolveUiLocale } from "@/lib/i18n/ui-locales";
 import { findLanguage, languageStaticParams } from "@/lib/language-route";
 
 export const generateStaticParams = languageStaticParams;
@@ -31,7 +31,7 @@ const LanguageRootLayout = async ({ children, params }: Props) => {
     return <RootDocument lang="en">{children}</RootDocument>;
   }
 
-  const interfaceLocale = isUiLocale(uiLocale) ? uiLocale : language.code;
+  const interfaceLocale = resolveUiLocale(uiLocale, language.code);
 
   return (
     <RootDocument lang={interfaceLocale}>

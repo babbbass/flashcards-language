@@ -10,3 +10,7 @@ export const UI_LOCALES: readonly UiLocale[] = [...LANGUAGE_CODES, "fr"];
 
 export const isUiLocale = (value: string): value is UiLocale =>
   UI_LOCALES.some((locale) => locale === value);
+
+/** The interface locale of a `[uiLocale]` URL segment; `fallback` if it is not one. */
+export const resolveUiLocale = (value: string, fallback: UiLocale) =>
+  isUiLocale(value) ? value : fallback;

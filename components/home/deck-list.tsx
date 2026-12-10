@@ -1,18 +1,20 @@
 import Link from "next/link";
-import { deckDisplayName } from "@/lib/decks/personal";
+import { deckContentLang, deckDisplayName } from "@/lib/decks/personal";
 import { getDeckTotals } from "@/lib/decks/queries";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { UiLocale } from "@/lib/i18n/ui-locales";
 import type { LanguageCode } from "@/lib/languages";
 import { tabHref } from "@/lib/navigation/tabs";
 
 type Props = {
   code: LanguageCode;
+  uiLocale: UiLocale;
 };
 
 /** Decks of the language with their size; the details live in the Decks tab. */
-export const DeckList = async ({ code }: Props) => {
+export const DeckList = async ({ code, uiLocale }: Props) => {
   const decks = await getDeckTotals(code);
-  const dictionary = getDictionary(code);
+  const dictionary = getDictionary(uiLocale);
 
   return (
     <section aria-labelledby="decks-title" className="flex flex-col gap-3">
@@ -38,11 +40,13 @@ export const DeckList = async ({ code }: Props) => {
               key={deck.id}
               className="border-ink bg-card shadow-brutal-sm flex flex-col gap-1 rounded-xl border-2 p-4"
             >
-              <span className="font-heading text-lg">
+              <span lang={deckContentLang(deck, code)} className="font-heading text-lg">
                 {deckDisplayName(deck, dictionary.decks.personal)}
               </span>
               {deck.description && (
-                <span className="text-muted-foreground text-sm">{deck.description}</span>
+                <span lang={deckContentLang(deck, code)} className="text-muted-foreground text-sm">
+                  {deck.description}
+                </span>
               )}
               <span className="text-xs font-bold">{dictionary.decks.cards(deck.total)}</span>
             </li>
