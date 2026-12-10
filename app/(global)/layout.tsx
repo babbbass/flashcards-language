@@ -1,6 +1,8 @@
-import { RootDocument, siteMetadata } from "@/components/root-document";
+import { RootDocument, siteMetadata, siteViewport } from "@/components/root-document";
 
 export const metadata = siteMetadata;
+
+export const viewport = siteViewport;
 
 type Props = LayoutProps<"/">;
 

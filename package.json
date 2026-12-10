@@ -9,6 +9,7 @@
     "lint": "biome check",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
+    "db:deploy": "tsx scripts/migrate-deploy.ts",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
     "format": "biome check --write",
@@ -45,5 +46,8 @@
     "tsx": "^4.23.15",
     "typescript": "~7.0.2"
   },
-  "packageManager": "pnpm@10.28.2"
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22.12"
+  }
 }
