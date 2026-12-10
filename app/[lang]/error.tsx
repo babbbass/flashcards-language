@@ -12,7 +12,7 @@ type Props = Pick<ErrorInfo, "retry">;
  * A page of a language failed (typically the database being unreachable): the tab bar stays,
  * and the user can try again without reloading the app.
  */
-export default function LanguageError({ retry }: Props) {
+const LanguageError = ({ retry }: Props) => {
   const { lang } = useParams<{ lang: string }>();
   const errorStrings = getDictionary(isLanguageCode(lang) ? lang : "en").error;
 
@@ -25,4 +25,6 @@ export default function LanguageError({ retry }: Props) {
       </Button>
     </main>
   );
-}
+};
+
+export default LanguageError;
