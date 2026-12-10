@@ -14,7 +14,9 @@
     "db:studio": "prisma studio",
     "format": "biome check --write",
     "typecheck": "tsc --noEmit",
-    "cards:import": "tsx --conditions=react-server scripts/import-cards.ts"
+    "cards:import": "tsx --conditions=react-server scripts/import-cards.ts",
+    "test": "jest",
+    "test:watch": "jest --watch"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -37,10 +39,16 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^18.0.10",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
