@@ -79,7 +79,7 @@ export const ReviewCard = ({
           <div
             ref={answerRef}
             tabIndex={-1}
-            className="flex w-full scroll-mb-56 flex-col items-center gap-4 outline-none sm:gap-5 md:scroll-mb-44"
+            className="flex w-full scroll-mb-56 flex-col items-center gap-4 outline-none sm:scroll-mb-64 sm:gap-5 md:scroll-mb-44"
           >
             <hr className="border-ink w-full border-t-2 border-dashed" />
             {response}

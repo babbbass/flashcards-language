@@ -42,7 +42,7 @@ export const RatingButtons = ({ now, intervals, labels, question, locale, onAnsw
             key={grade}
             variant={VARIANTS[grade]}
             aria-keyshortcuts={String(index + 1)}
-            className="h-auto min-w-0 flex-col gap-0.5 px-1 py-2.5 text-sm sm:px-2.5 sm:text-base"
+            className="h-auto min-w-0 flex-col gap-0.5 px-1 py-2.5 text-sm whitespace-normal sm:px-2.5 sm:text-base"
             onClick={() => onAnswer(grade)}
           >
             <span>{labels[grade]}</span>
