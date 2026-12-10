@@ -32,14 +32,17 @@ const VARIANTS = {
 export const RatingButtons = ({ now, intervals, labels, question, locale, onAnswer }: Props) => {
   return (
     <fieldset className="flex w-full flex-col gap-3">
-      <legend className="mb-3 w-full text-center text-sm font-bold">{question}</legend>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Phones: read by screen readers only, the height is needed for the answer */}
+      <legend className="sr-only sm:not-sr-only sm:mb-3 sm:w-full sm:text-center sm:text-sm sm:font-bold">
+        {question}
+      </legend>
+      <div className="grid grid-cols-4 gap-2 sm:gap-3">
         {intervals.map(({ grade, due }, index) => (
           <Button
             key={grade}
             variant={VARIANTS[grade]}
             aria-keyshortcuts={String(index + 1)}
-            className="h-auto flex-col gap-0.5 py-2.5 text-base"
+            className="h-auto min-w-0 flex-col gap-0.5 px-1 py-2.5 text-sm sm:px-2.5 sm:text-base"
             onClick={() => onAnswer(grade)}
           >
             <span>{labels[grade]}</span>

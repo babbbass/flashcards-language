@@ -50,7 +50,14 @@ export const ReviewCard = ({
 
   // Keyboard on "Show answer" for a new card, then on the answer so screen readers read it
   useEffect(() => {
-    (revealed ? answerRef : revealRef).current?.focus();
+    if (!revealed) {
+      revealRef.current?.focus();
+      return;
+    }
+    answerRef.current?.focus({ preventScroll: true });
+    // The browser counts what the sticky bar covers as visible: the answer's scroll margin
+    // (height of the bars) brings it above them. Optional call: jsdom has no scrollIntoView
+    answerRef.current?.scrollIntoView?.({ block: "nearest" });
   }, [revealed]);
 
   useHotkeys(
@@ -72,7 +79,7 @@ export const ReviewCard = ({
           <div
             ref={answerRef}
             tabIndex={-1}
-            className="flex w-full flex-col items-center gap-5 outline-none"
+            className="flex w-full scroll-mb-56 flex-col items-center gap-4 outline-none sm:gap-5 md:scroll-mb-44"
           >
             <hr className="border-ink w-full border-t-2 border-dashed" />
             {response}
