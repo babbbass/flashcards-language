@@ -1,7 +1,11 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { SIGN_IN_URL, SIGN_UP_URL } from "@/lib/auth/routes";
-import { UI_LOCALE_COOKIE, uiLocaleRewritePath } from "@/lib/i18n/ui-locale-routing";
+import {
+  publicLanguagePath,
+  UI_LOCALE_COOKIE,
+  uiLocaleRewritePath,
+} from "@/lib/i18n/ui-locale-routing";
 
 /**
  * Next.js 16 Proxy (formerly Middleware): attaches the Clerk session to requests, and
@@ -17,6 +21,12 @@ import { UI_LOCALE_COOKIE, uiLocaleRewritePath } from "@/lib/i18n/ui-locale-rout
  */
 export default clerkMiddleware(
   (_auth, request) => {
+    const url = request.nextUrl.clone();
+    const publicPath = publicLanguagePath(url.pathname);
+    if (publicPath) {
+      url.pathname = publicPath;
+      return NextResponse.redirect(url);
+    }
     const pathname = uiLocaleRewritePath(
       request.nextUrl.pathname,
       request.cookies.get(UI_LOCALE_COOKIE)?.value,
@@ -24,7 +34,6 @@ export default clerkMiddleware(
     if (!pathname) {
       return;
     }
-    const url = request.nextUrl.clone();
     url.pathname = pathname;
     return NextResponse.rewrite(url);
   },
