@@ -3,6 +3,7 @@ import { BackgroundSlot } from "@/components/background-slot";
 import { LanguageHeader } from "@/components/language-header";
 import { StatsTabBadge } from "@/components/navigation/stats-tab-badge";
 import { TabBar } from "@/components/navigation/tab-bar";
+import InstallPopup from "@/components/pwa/install-popup";
 import { RememberLanguage } from "@/components/remember-language";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { UiLocale } from "@/lib/i18n/ui-locales";
@@ -60,6 +61,7 @@ export const LanguageShell = ({ language, uiLocale, children }: Props) => {
         <LanguageHeader language={language} uiLocale={uiLocale} />
         {children}
       </div>
+      <InstallPopup strings={dictionary.install} />
     </div>
   );
 };

@@ -25,6 +25,17 @@ export const es: Dictionary = {
   language: {
     change: (name) => `${name}: cambiar de idioma`,
   },
+  // Plain data (no functions): sent to the install pop-up in the browser
+  install: {
+    title: "Instala la aplicación",
+    text: "Abre tus tarjetas desde la pantalla de inicio, a pantalla completa.",
+    confirm: "Instalar",
+    later: "Más tarde",
+    iosSteps: {
+      share: "Toca el botón Compartir del navegador.",
+      add: "Elige «Añadir a pantalla de inicio».",
+    },
+  },
   home: {
     title: (name) => `${name}: inicio`,
     streak: {
