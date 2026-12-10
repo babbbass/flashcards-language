@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
+import { BackgroundSlot } from "@/components/background-slot";
 import { LanguageHeader } from "@/components/language-header";
+import { StatsTabBadge } from "@/components/navigation/stats-tab-badge";
 import { TabBar } from "@/components/navigation/tab-bar";
 import { RememberLanguage } from "@/components/remember-language";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import type { Language } from "@/lib/languages";
-import { getLanguageStats } from "@/lib/stats/language-stats";
 
 type Props = {
   language: Language;
@@ -14,25 +15,38 @@ type Props = {
 /**
  * Frame of every page inside a language. `data-lang` switches the subtree to the
  * language's flag palette (app/globals.css). Tab bar at the bottom on mobile, sidebar on desktop.
- * The tab bar is a client component: it gets ready-made strings, not the dictionary,
- * so the dictionaries never ship to the browser.
+ * The tab bar is a client component: it gets ready-made strings, not the dictionary.
+ *
+ * The frame awaits nothing, so it is prerendered and painted at once. What needs the database
+ * (the badges, the last language) streams into its own slot and never holds the page back.
  */
-export const LanguageShell = async ({ language, children }: Props) => {
-  const { inbox, toReview } = await getLanguageStats(language.code);
-  const t = getDictionary(language.code);
-  const badge = (count: number) => ({ count, label: t.nav.items(count) });
+export const LanguageShell = ({ language, children }: Props) => {
+  const dictionary = getDictionary(language.code);
 
   return (
     <div data-lang={language.code} className="flex flex-1 flex-col md:flex-row">
-      <RememberLanguage code={language.code} />
+      <BackgroundSlot>
+        <RememberLanguage code={language.code} />
+      </BackgroundSlot>
       <TabBar
         language={language}
-        badges={{ inbox: badge(inbox), review: badge(toReview) }}
+        badges={{
+          inbox: (
+            <BackgroundSlot>
+              <StatsTabBadge code={language.code} stat="inbox" />
+            </BackgroundSlot>
+          ),
+          review: (
+            <BackgroundSlot>
+              <StatsTabBadge code={language.code} stat="toReview" />
+            </BackgroundSlot>
+          ),
+        }}
         strings={{
-          nav: t.nav.label,
-          comingSoon: t.nav.comingSoon,
-          switchLanguage: t.language.change(language.nativeName),
-          tabs: t.nav.tabs,
+          nav: dictionary.nav.label,
+          comingSoon: dictionary.nav.comingSoon,
+          switchLanguage: dictionary.language.change(language.nativeName),
+          tabs: dictionary.nav.tabs,
         }}
       />
       {/*

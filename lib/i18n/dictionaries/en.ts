@@ -7,6 +7,11 @@ const plural = pluralize("en");
  * every other language must provide exactly the same keys (checked by the compiler).
  */
 export const en = {
+  error: {
+    title: "Something went wrong",
+    text: "This page could not be loaded. Check your connection and try again.",
+    retry: "Try again",
+  },
   nav: {
     label: "Main",
     comingSoon: "coming soon",

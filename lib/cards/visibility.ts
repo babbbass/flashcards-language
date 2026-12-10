@@ -56,3 +56,15 @@ export const cardsInReview = (userId: string, code: LanguageCode) =>
     discoveredAt: { not: null },
     card: visibleCards(userId, code),
   }) satisfies Prisma.UserCardWhereInput;
+
+/** Waiting in the Review tab: the discoveries still to do plus the reviews whose date has come. */
+export const cardsAwaitingReview = (userId: string, code: LanguageCode, now: Date) =>
+  ({
+    userId,
+    status: "LEARNING",
+    card: visibleCards(userId, code),
+    OR: [
+      { discoveredAt: null },
+      { discoveredAt: { not: null }, reviewState: { due: { lte: now } } },
+    ],
+  }) satisfies Prisma.UserCardWhereInput;

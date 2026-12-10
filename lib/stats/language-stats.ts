@@ -2,7 +2,7 @@ import "server-only";
 import { connection } from "next/server";
 import { cache } from "react";
 import { requireUser } from "@/lib/auth/current-user";
-import { cardsInReview, cardsToDiscover, inboxCards } from "@/lib/cards/visibility";
+import { cardsAwaitingReview, inboxCards } from "@/lib/cards/visibility";
 import { addDays, toLocalDay, weekOf } from "@/lib/dates";
 import type { LanguageCode } from "@/lib/languages";
 import { prisma } from "@/lib/prisma";
@@ -14,6 +14,8 @@ const STREAK_LOOKBACK_DAYS = 400;
 /**
  * Counters for one language, shared by the tab bar badges and the home page.
  * `cache` runs the queries once per request even though several components ask.
+ * Keep the number of queries low: the libSQL adapter sends them one at a time, so each one
+ * is a full round trip to the database, even inside `Promise.all`.
  */
 export const getLanguageStats = cache(async (code: LanguageCode) => {
   const user = await requireUser();
@@ -22,15 +24,11 @@ export const getLanguageStats = cache(async (code: LanguageCode) => {
   const now = new Date();
   const today = toLocalDay(now, user.timezone);
 
-  const [inbox, discover, due, activeDays] = await Promise.all([
+  const [inbox, toReview, activeDays] = await Promise.all([
     // Inbox: cards visible to the user (catalog or their own) they have not decided on yet
     prisma.card.count({ where: inboxCards(user.id, code) }),
-    // Picked in the Inbox, not shown in full yet
-    prisma.userCard.count({ where: cardsToDiscover(user.id, code) }),
-    // Discovered cards whose next review date has come (one review per card)
-    prisma.reviewState.count({
-      where: { due: { lte: now }, userCard: cardsInReview(user.id, code) },
-    }),
+    // Waiting in the Review tab: discoveries plus due reviews, in one count
+    prisma.userCard.count({ where: cardsAwaitingReview(user.id, code, now) }),
     // One row per day with answers (written with each answer): a few hundred rows at most
     prisma.dailyActivity.findMany({
       where: {
@@ -45,9 +43,10 @@ export const getLanguageStats = cache(async (code: LanguageCode) => {
   const reviewedDays = new Set(activeDays.map(({ day }) => day));
 
   return {
+    countedAt: now.getTime(),
     inbox,
     /** Waiting in the Review tab: discoveries plus due reviews. */
-    toReview: discover + due,
+    toReview,
     streak: computeStreak(reviewedDays, today),
     week: weekOf(today).map((day) => ({
       day,
