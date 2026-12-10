@@ -5,6 +5,11 @@ const plural = pluralize("es");
 
 /** UI strings of the Spanish universe (`/es`): immersion, the interface speaks the language studied. */
 export const es: Dictionary = {
+  error: {
+    title: "Algo ha salido mal",
+    text: "No se ha podido cargar esta página. Comprueba tu conexión e inténtalo de nuevo.",
+    retry: "Reintentar",
+  },
   nav: {
     label: "Principal",
     comingSoon: "próximamente",

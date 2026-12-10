@@ -1,4 +1,5 @@
 import { Protected } from "@/components/auth/protected";
+import { LanguageErrorBoundary } from "@/components/language-error-boundary";
 import { LanguageShell } from "@/components/language-shell";
 import { RootDocument, siteMetadata, siteViewport } from "@/components/root-document";
 import { findLanguage, languageStaticParams } from "@/lib/language-route";
@@ -13,7 +14,8 @@ type Props = LayoutProps<"/[lang]">;
 
 /**
  * Root layout of everything under `/en`, `/es`…: the page itself is declared in the
- * language studied (`<html lang>`, WCAG 3.1.1), and the whole universe is signed-in only.
+ * language studied (`<html lang>`, WCAG 3.1.1), and every page is signed-in only. The frame
+ * around the pages holds no user data, so it sits outside `<Protected>` and is prerendered.
  *
  * An unknown code (`/xx`) must not throw here: `notFound()` from a root layout falls back to
  * Next's bare default 404. The layout renders a plain English document instead and the page's
@@ -28,9 +30,11 @@ const LanguageRootLayout = async ({ children, params }: Props) => {
 
   return (
     <RootDocument lang={language.code}>
-      <Protected>
-        <LanguageShell language={language}>{children}</LanguageShell>
-      </Protected>
+      <LanguageShell language={language}>
+        <LanguageErrorBoundary>
+          <Protected>{children}</Protected>
+        </LanguageErrorBoundary>
+      </LanguageShell>
     </RootDocument>
   );
 };

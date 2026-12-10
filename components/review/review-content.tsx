@@ -10,7 +10,7 @@ type Props = {
 
 /**
  * Data part of the Review tab. Always renders the same `ReviewSession`, even with an empty
- * queue: every answer refreshes this component, and the session must keep its state.
+ * queue: the page is refreshed at the end of a session, which must keep its state.
  */
 export const ReviewContent = async ({ language }: Props) => {
   const { items, direction, nativeLanguage } = await getReviewSession(language.code);

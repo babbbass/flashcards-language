@@ -1,6 +1,5 @@
 "use server";
 
-import { refresh } from "next/cache";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth/current-user";
 import { cardsInReview, cardsToDiscover } from "@/lib/cards/visibility";
@@ -15,6 +14,11 @@ const discoverSchema = z.object({
   code: languageCodeSchema,
   userCardId: z.string().min(1),
 });
+
+/*
+ * Neither action calls `refresh()`: the browser moves on by itself and refreshes the page once,
+ * at the end of the session (`useSaveQueue`). A refresh per answer re-ran every query of it.
+ */
 
 /**
  * The card was shown in full once: discovery done, its FSRS schedule starts now (due at once,
@@ -45,7 +49,6 @@ export const discoverCard = async (
     return true;
   });
 
-  refresh();
   return { ok };
 };
 
@@ -109,6 +112,5 @@ export const answerCard = async (input: z.input<typeof answerSchema>): Promise<A
     return true;
   });
 
-  refresh();
   return { ok };
 };

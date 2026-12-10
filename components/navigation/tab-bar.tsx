@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import { LanguageSwitchLink } from "@/components/language-switch-link";
 import type { Language } from "@/lib/languages";
 import { TABS, type TabKey, tabHref } from "@/lib/navigation/tabs";
@@ -9,9 +10,9 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   language: Language;
-  /** Pill on a tab (e.g. new cards in the inbox), with its screen-reader wording. */
-  badges: Partial<Record<TabKey, { count: number; label: string }>>;
-  /** Ready-made UI strings (from the server): dictionaries never ship to the browser. */
+  /** Pill on a tab (e.g. new cards in the inbox), rendered on the server as it streams in. */
+  badges: Partial<Record<TabKey, ReactNode>>;
+  /** Ready-made UI strings, from the server. */
   strings: {
     nav: string;
     comingSoon: string;
@@ -46,17 +47,11 @@ export const TabBar = ({ language, badges, strings }: Props) => {
         {TABS.map((tab) => {
           const href = tabHref(code, tab);
           const Icon = tab.icon;
-          const badge = badges[tab.key];
           const content = (
             <>
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               <span>{strings.tabs[tab.key]}</span>
-              {badge && badge.count > 0 && (
-                <span className="border-ink bg-accent text-accent-foreground absolute top-0.5 right-1 min-w-5 rounded-full border-2 px-1 text-center text-xs leading-4 md:static md:ml-auto">
-                  {badge.count}
-                  <span className="sr-only"> {badge.label}</span>
-                </span>
-              )}
+              {badges[tab.key]}
             </>
           );
 
