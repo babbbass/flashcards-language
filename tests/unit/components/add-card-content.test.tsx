@@ -25,13 +25,14 @@ describe("AddCardContent", () => {
   });
 
   it.each([
-    [english, /^Translation \(French\)/, /^Translation of the example \(French\)/],
-    [spanish, /^Traducción \(francés\)/, /^Traducción del ejemplo \(francés\)/],
+    [english, "French", /^Translation\s*French/, /^Translation of the example\s*French/],
+    [spanish, "francés", /^Traducción\s*francés/, /^Traducción del ejemplo\s*francés/],
   ])(
-    "names the user's language on the translation fields",
-    async (language, translation, example) => {
+    "flags the translation fields with the user's language",
+    async (language, flagName, translation, example) => {
       render(await AddCardContent({ language }));
 
+      expect(screen.getAllByRole("img", { name: flagName })).toHaveLength(2);
       expect(screen.getByRole("textbox", { name: translation })).toBeInTheDocument();
       expect(screen.getByRole("textbox", { name: example })).toBeInTheDocument();
     },

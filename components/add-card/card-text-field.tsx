@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +10,8 @@ import {
 type Props = {
   name: CardTextFieldName;
   label: string;
+  /** Shown right after the label (the flag of the language to write in). */
+  labelMark: ReactNode;
   /** Shown after the label of fields that may stay empty ("optional"). */
   optionalLabel: string | null;
   multiline: boolean;
@@ -27,6 +30,7 @@ type Props = {
 export const CardTextField = ({
   name,
   label,
+  labelMark,
   optionalLabel,
   multiline,
   lang,
@@ -52,6 +56,7 @@ export const CardTextField = ({
     <Field data-invalid={error ? true : undefined}>
       <FieldLabel htmlFor={inputId} className="font-bold">
         {label}
+        {labelMark}
         {optionalLabel && (
           <span className="text-muted-foreground font-normal">({optionalLabel})</span>
         )}

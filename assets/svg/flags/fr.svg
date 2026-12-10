@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30" height="30">
+  <title>Flag of France</title>
+  <!-- France: blue / white / red, equal vertical bands, drawn square for a round icon. -->
+  <rect width="10" height="30" fill="#002654"/>
+  <rect x="10" width="10" height="30" fill="#ffffff"/>
+  <rect x="20" width="10" height="30" fill="#ce1126"/>
+</svg>
