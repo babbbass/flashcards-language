@@ -37,7 +37,15 @@ describe("SpeakButton", () => {
 
     expect(createAudio).toHaveBeenCalledWith("/api/speech?card=card-1&part=term");
     await waitFor(() => expect(play).toHaveBeenCalled());
-    expect(speak).not.toHaveBeenCalled();
+    expect(speak).not.toHaveBeenCalledWith(expect.objectContaining({ text: "Hola" }));
+  });
+
+  it("unlocks the browser's voice silently during the tap, for iOS", () => {
+    play.mockResolvedValue(undefined);
+
+    tapListen();
+
+    expect(speak).toHaveBeenCalledWith(expect.objectContaining({ text: " ", volume: 0 }));
   });
 
   it("falls back to the browser's voice when there is no audio", async () => {

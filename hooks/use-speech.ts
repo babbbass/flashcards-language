@@ -25,10 +25,24 @@ const useSpeech = (code: LanguageCode) => {
     window.speechSynthesis.speak(utterance);
   };
 
+  /**
+   * iOS Safari only lets a page speak if it did so during a tap, and the fallback comes
+   * after the server's answer: say something silent while the tap is still being handled.
+   */
+  const unlockBrowserVoice = () => {
+    if (!("speechSynthesis" in window)) {
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const silence = new SpeechSynthesisUtterance(" ");
+    silence.volume = 0;
+    window.speechSynthesis.speak(silence);
+  };
+
   const speak = (text: string, source: string) => {
     // A new tap replaces what is being read
     currentClip?.pause();
-    window.speechSynthesis?.cancel();
+    unlockBrowserVoice();
 
     const clip = new Audio(source);
     currentClip = clip;
