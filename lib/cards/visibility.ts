@@ -1,6 +1,9 @@
 import type { Prisma } from "@/generated/prisma/client";
 import type { LanguageCode } from "@/lib/languages";
 
+/** The shared catalog plus what the user owns: cards or decks, whatever the language. */
+export const ownedOrShared = (userId: string) => ({ OR: [{ ownerId: null }, { ownerId: userId }] });
+
 /**
  * Cards of a language the user may see: the shared catalog plus their own private cards.
  * Single source of the rule for the counters, the Inbox list and the Inbox actions.
@@ -8,14 +11,14 @@ import type { LanguageCode } from "@/lib/languages";
 export const visibleCards = (userId: string, code: LanguageCode) =>
   ({
     deck: { languageCode: code },
-    OR: [{ ownerId: null }, { ownerId: userId }],
+    ...ownedOrShared(userId),
   }) satisfies Prisma.CardWhereInput;
 
 /** Decks of a language the user may see: the shared catalog plus their personal deck. */
 export const visibleDecks = (userId: string, code: LanguageCode) =>
   ({
     languageCode: code,
-    OR: [{ ownerId: null }, { ownerId: userId }],
+    ...ownedOrShared(userId),
   }) satisfies Prisma.DeckWhereInput;
 
 /** Visible cards still in the Inbox: the user has made no decision about them yet. */

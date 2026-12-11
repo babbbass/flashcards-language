@@ -4,6 +4,9 @@ import { pluralize } from "@/lib/i18n/plural";
 const plural = pluralize("fr");
 
 /** UI strings in French, available whatever the language studied. */
+// Names of the buttons that read a card aloud
+const listen = { term: "Écouter le mot", example: "Écouter l’exemple" };
+
 export const fr: Dictionary = {
   error: {
     title: "Un problème est survenu",
@@ -73,6 +76,7 @@ export const fr: Dictionary = {
     emptyDeck: "Aucune carte dans ce paquet pour l’instant.",
     personal: "Mes cartes",
     cards: (count) => `${count} ${plural(count, { one: "carte", other: "cartes" })}`,
+    listen,
     // Status of a single card (the progress legend below counts several)
     cardStatus: {
       learning: "En cours",
@@ -217,6 +221,7 @@ export const fr: Dictionary = {
       rate: "Tu t’en souvenais bien ?",
       grades: { AGAIN: "À revoir", HARD: "Difficile", GOOD: "Bien", EASY: "Facile" },
       note: "Note",
+      listen,
       spaceKey: "Espace",
       saveError: "Une réponse n’a pas pu être enregistrée. Recharge la page pour continuer.",
       done: {

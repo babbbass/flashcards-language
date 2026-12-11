@@ -2,6 +2,9 @@ import { pluralize } from "@/lib/i18n/plural";
 
 const plural = pluralize("en");
 
+// Names of the buttons that read a card aloud
+const listen = { term: "Listen to the word", example: "Listen to the example" };
+
 /**
  * UI strings of the English universe (`/en`). Source of the `Dictionary` type:
  * every other language must provide exactly the same keys (checked by the compiler).
@@ -75,6 +78,7 @@ export const en = {
     emptyDeck: "No card in this deck yet.",
     personal: "My cards",
     cards: (count: number) => `${count} ${plural(count, { one: "card", other: "cards" })}`,
+    listen,
     // Status of a single card (the progress legend below counts several)
     cardStatus: {
       learning: "Learning",
@@ -223,6 +227,7 @@ export const en = {
       rate: "How well did you remember it?",
       grades: { AGAIN: "Again", HARD: "Hard", GOOD: "Good", EASY: "Easy" },
       note: "Note",
+      listen,
       spaceKey: "Space",
       saveError: "An answer could not be saved. Reload the page to continue.",
       done: {
