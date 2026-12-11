@@ -66,7 +66,7 @@ export const ReviewCard = ({
       : { " ": () => setRevealed(true) },
   );
 
-  const termSide = <CardTermSide card={card} code={code} />;
+  const termSide = <CardTermSide card={card} code={code} listenLabels={strings.listen} />;
   const translationSide = <CardTranslationSide card={card} nativeLanguage={nativeLanguage} />;
   const [prompt, response] =
     direction === "FORWARD" ? [termSide, translationSide] : [translationSide, termSide];

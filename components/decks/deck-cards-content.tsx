@@ -44,6 +44,7 @@ const DeckCardsContent = async ({ code, uiLocale, searchParams }: Props) => {
               code={code}
               nativeLanguage={deck.nativeLanguage}
               statusLabel={decksStrings.cardStatus[card.status]}
+              listenLabel={decksStrings.listen.term}
             />
           ))}
         </ul>

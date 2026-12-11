@@ -31,7 +31,7 @@ export const DiscoveryCard = ({ card, code, nativeLanguage, strings, onDone }: P
   return (
     <>
       <FlashCard eyebrow={strings.discover.eyebrow}>
-        <CardTermSide card={card} code={code} />
+        <CardTermSide card={card} code={code} listenLabels={strings.listen} />
         <hr className="border-ink w-full border-t-2 border-dashed" />
         <CardTranslationSide card={card} nativeLanguage={nativeLanguage} />
         <CardNote note={card.note} label={strings.note} />
