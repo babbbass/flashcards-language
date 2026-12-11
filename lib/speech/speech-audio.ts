@@ -10,7 +10,10 @@ import { adjustCredits, currentMonth, reserveCredits } from "@/lib/speech/quota"
 
 type Clip = { key: string; voiceId: string; text: string; code: LanguageCode };
 
-/** Pays for a text and caches it. `null`: it could not be generated, nothing was spent. */
+/**
+ * Pays for a text and caches it. `null`: it could not be generated, and the reserved credits
+ * are given back (ElevenLabs may still charge a request that timed out).
+ */
 const generateClip = async ({ key, voiceId, text, code }: Clip) => {
   const apiKey = process.env.ELEVENLABS_API_KEY;
   if (!apiKey) {
