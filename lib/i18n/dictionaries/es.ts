@@ -68,6 +68,14 @@ export const es: Dictionary = {
         text: "No hay repasos pendientes ni tarjetas nuevas. ¡Vuelve mañana!",
       },
     },
+    known: {
+      title: (count) => plural(count, { one: "tarjeta aprendida", other: "tarjetas aprendidas" }),
+      studied: (count) =>
+        `de ${count} ${plural(count, { one: "tarjeta estudiada", other: "tarjetas estudiadas" })}`,
+      empty: "Tus tarjetas aparecerán aquí después de su primer repaso.",
+      // One category per answer button of the review (last answer given to the card)
+      levels: { AGAIN: "Por repasar", HARD: "Difíciles", GOOD: "Bien sabidas", EASY: "Fáciles" },
+    },
     seeAll: "Ver todos los mazos",
   },
   decks: {

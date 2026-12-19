@@ -45,6 +45,9 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  /* Opaque tints of the palette (charts): mixed with white, so they stay apart on a dark card */
+  --color-primary-soft: color-mix(in srgb, var(--primary) 25%, white);
+  --color-primary-medium: color-mix(in srgb, var(--primary) 60%, white);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);

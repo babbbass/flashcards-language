@@ -68,6 +68,14 @@ export const fr: Dictionary = {
         text: "Aucune révision prévue et aucune nouvelle carte. Reviens demain !",
       },
     },
+    known: {
+      title: (count) => plural(count, { one: "carte connue", other: "cartes connues" }),
+      studied: (count) =>
+        `sur ${count} ${plural(count, { one: "carte étudiée", other: "cartes étudiées" })}`,
+      empty: "Tes cartes apparaîtront ici après leur première révision.",
+      // One category per answer button of the review (last answer given to the card)
+      levels: { AGAIN: "À revoir", HARD: "Difficiles", GOOD: "Bien connues", EASY: "Faciles" },
+    },
     seeAll: "Voir tous les paquets",
   },
   decks: {

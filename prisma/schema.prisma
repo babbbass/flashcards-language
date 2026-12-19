@@ -168,6 +168,7 @@ model ReviewState {
   lapses        Int       @default(0)
   state         FsrsState @default(NEW)
   lastReview    DateTime?
+  lastRating    Rating? // last answer = the card's category on the home; null until answered
 
   userCard UserCard    @relation(fields: [userCardId], references: [id], onDelete: Cascade)
   logs     ReviewLog[]

@@ -70,6 +70,14 @@ export const en = {
         text: "No review due and no new card. Come back tomorrow!",
       },
     },
+    known: {
+      title: (count: number) => plural(count, { one: "card known", other: "cards known" }),
+      studied: (count: number) =>
+        `out of ${count} ${plural(count, { one: "card", other: "cards" })} studied`,
+      empty: "Your cards show up here after their first review.",
+      // One category per answer button of the review (last answer given to the card)
+      levels: { AGAIN: "To relearn", HARD: "Hard", GOOD: "Well known", EASY: "Easy" },
+    },
     seeAll: "See all decks",
   },
   decks: {
