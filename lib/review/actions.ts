@@ -87,7 +87,7 @@ export const answerCard = async (input: z.input<typeof answerSchema>): Promise<A
 
     const { count } = await tx.reviewState.updateMany({
       where: { id: current.id, reps: current.reps },
-      data: schedule,
+      data: { ...schedule, lastRating: grade },
     });
     if (count === 0) {
       return false;
