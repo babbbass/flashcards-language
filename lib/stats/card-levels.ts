@@ -6,8 +6,8 @@ export type CardLevelCounts = Record<Grade, number>;
 /** From "to relearn" to "easy": the stronger the color, the better the card is known. */
 export const CARD_LEVEL_COLORS: Record<Grade, string> = {
   AGAIN: "bg-accent",
-  HARD: "bg-primary/25",
-  GOOD: "bg-primary/60",
+  HARD: "bg-primary-soft",
+  GOOD: "bg-primary-medium",
   EASY: "bg-primary",
 };
 
